@@ -1,1222 +1,769 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rishi Shankar | Portfolio</title>
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap"
-    rel="stylesheet">
-  <style>
-    /* CSS Variables for easier theming */
-    :root {
-      /* Light Mode Colors (these would be overridden by dark mode) */
-      --primary-bg: #f4f4f4;
-      --primary-text: #333;
-      --header-bg-start: #003366;
-      --header-bg-end: #00509e;
-      --nav-bg: #003366;
-      --nav-link: #fff;
-      --nav-link-hover: #00509e;
-      --accent-yellow: #ffee00;
-      --accent-blue: #00509e;
-      --heading-color: #00509e;
-      --card-bg: #fff;
-      --card-shadow: rgba(0, 0, 0, 0.1);
-      --skill-item-hover-bg: #e9eff5;
-      --skill-item-hover-text: #003366;
-      --skill-item-hover-border: #00509e;
-      --link-color: #00509e;
-      --form-border: #ccc;
-      --form-focus-border: #00509e;
-      --button-bg: #00509e;
-      --button-text: #fff;
-      --footer-bg: #003366;
-      --footer-text: #fff;
-      --whatsapp-green: #25d366;
-
-      /* Typography */
-      --font-body: 'Open Sans', sans-serif;
-      --font-heading: 'Poppins', sans-serif;
-    }
-
-    /* Dark Mode Overrides (These are the active colors now by default) */
-    body {
-      /* Apply dark mode styles directly to body as default */
-      --primary-bg: #1a1a2e;
-      /* Deeper, richer dark background */
-      --primary-text: #e0e0e0;
-      --header-bg-start: #0f3460;
-      /* Darker blue */
-      --header-bg-end: #16213e;
-      /* Even darker blue */
-      --nav-bg: #0f3460;
-      --nav-link: #a7d9ff;
-      /* Lighter, more vibrant blue for links */
-      --nav-link-hover: #16213e;
-      --accent-yellow: #ffeb3b;
-      /* Slightly softer yellow */
-      --accent-blue: #a7d9ff;
-      /* Consistent accent blue */
-      --heading-color: #a7d9ff;
-      --card-bg: #282a36;
-      /* Darker gray for cards */
-      --card-shadow: rgba(0, 0, 0, 0.5);
-      /* Stronger shadow */
-      --skill-item-hover-bg: #3f51b5;
-      /* A subtle indigo on hover */
-      --skill-item-hover-text: #fff;
-      /* White text on hover */
-      --skill-item-hover-border: #ffeb3b;
-      /* Yellow border on hover */
-      --link-color: #a7d9ff;
-      --form-border: #555;
-      --form-focus-border: #a7d9ff;
-      --button-bg: #ffeb3b;
-      --button-text: #1a1a2e;
-      /* Dark text on yellow button */
-      --footer-bg: #0f3460;
-      --footer-text: #e0e0e0;
-      --whatsapp-green: #2ecc71;
-      /* A vibrant green for dark mode */
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: var(--font-body);
-      line-height: 1.7;
-      /* Slightly more line height for readability */
-      color: var(--primary-text);
-      background-color: var(--primary-bg);
-      transition: background 0.3s, color 0.3s;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      font-family: var(--font-heading);
-      font-weight: 700;
-    }
-
-    header {
-      background: linear-gradient(to right, var(--header-bg-start), var(--header-bg-end));
-      color: var(--nav-link);
-      padding: 2.5rem 1rem;
-      /* Use rem for scalability */
-      text-align: center;
-      position: relative;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .profile-img {
-      width: 120px;
-      /* Slightly larger image for impact */
-      height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 5px solid var(--accent-yellow);
-      /* Thicker border */
-      margin-bottom: 1rem;
-      /* More space below image */
-    }
-
-    header h1 {
-      font-size: 2.8rem;
-      /* Larger heading */
-      margin-bottom: 0.5rem;
-    }
-
-    header p {
-      font-size: 1.2rem;
-      color: var(--nav-link);
-      /* Ensure tagline is visible against header background */
-    }
-
-    .resume-btn {
-      margin-top: 1.5rem;
-    }
-
-    .resume-btn a {
-      background: var(--accent-yellow);
-      color: var(--button-text);
-      /* Ensure button text is dark on yellow */
-      padding: 0.75rem 1.5rem;
-      /* More generous padding */
-      text-decoration: none;
-      border-radius: 8px;
-      /* Slightly more rounded */
-      font-weight: bold;
-      font-size: 1.1rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .resume-btn a:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-      background-color: #e0d100;
-      /* Darker yellow on hover */
-    }
-
-    /* --- Navigation --- */
-    nav {
-      background-color: var(--nav-bg);
-      padding: 0.8rem 1rem;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-      position: sticky;
-      /* Make it sticky */
-      top: 0;
-      z-index: 1000;
-      /* Ensure it stays on top */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    nav ul li {
-      margin: 0 1rem;
-      /* Spaced out links */
-    }
-
-    nav ul li a {
-      color: var(--nav-link);
-      text-decoration: none;
-      padding: 0.6rem 1rem;
-      transition: background 0.3s ease, color 0.3s ease, border-radius 0.3s ease;
-      font-weight: 600;
-      font-size: 1rem;
-      position: relative;
-      /* For underline effect */
-    }
-
-    nav ul li a::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: var(--accent-yellow);
-      /* Yellow underline */
-      transition: width 0.3s ease;
-    }
-
-    nav ul li a:hover::after {
-      width: 100%;
-    }
-
-    nav ul li a:hover {
-      color: var(--accent-yellow);
-      /* Yellow text on hover */
-    }
-
-    .hamburger {
-      display: none;
-      /* Hidden by default on desktop */
-      font-size: 1.8rem;
-      color: var(--nav-link);
-      cursor: pointer;
-      z-index: 1001;
-      /* Above nav links when open */
-    }
-
-    /* Mobile Nav Menu Styling */
-    nav.active .nav-links {
-      display: flex;
-      flex-direction: column;
-      position: absolute;
-      top: 100%;
-      /* Position below the nav bar */
-      left: 0;
-      width: 100%;
-      background-color: var(--nav-bg);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-      padding: 1rem 0;
-      max-height: 0;
-      /* Keep it initially hidden */
-      overflow: hidden;
-      /* Ensure content is hidden */
-      transition: max-height 0.4s ease-out, opacity 0.4s ease-out;
-      /* Add opacity transition */
-      opacity: 0;
-      /* Start opaque for transition */
-    }
-
-    nav.active .nav-links.show-menu {
-      max-height: 300px;
-      /* Adjust as needed to fit all links */
-      opacity: 1;
-      /* Fade in */
-    }
-
-    nav.active .nav-links li {
-      margin: 0.5rem 0;
-      text-align: center;
-    }
-
-
-    section {
-      padding: 4rem 1.5rem;
-      /* More consistent padding */
-      max-width: 1100px;
-      /* Slightly wider content area */
-      margin: auto;
-    }
-
-    h2 {
-      margin-bottom: 2.5rem;
-      /* More space below headings */
-      color: var(--heading-color);
-      font-size: 2.5rem;
-      /* Larger section headings */
-      text-align: center;
-      position: relative;
-      padding-bottom: 0.5rem;
-    }
-
-    h2::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 0;
-      width: 80px;
-      height: 4px;
-      background-color: var(--accent-yellow);
-      border-radius: 2px;
-    }
-
-
-    #about p {
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
-      /* Consistent spacing between paragraphs */
-      text-align: justify;
-    }
-
-    /* Experience Section Styling - Reuses project-card for consistency */
-    .experience-item {
-      background-color: var(--card-bg);
-      border-radius: 10px;
-      padding: 1.8rem;
-      box-shadow: 0 6px 12px var(--card-shadow);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      margin-bottom: 2rem;
-      /* Space between experience items */
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .experience-item:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
-      border-color: var(--accent-yellow);
-    }
-
-    .experience-item h3 {
-      color: var(--heading-color);
-      font-size: 1.6em;
-      margin-bottom: 0.5rem;
-    }
-
-    .experience-item .role-company {
-      font-size: 1.1em;
-      font-weight: 600;
-      color: var(--primary-text);
-      margin-bottom: 0.3rem;
-    }
-
-    .experience-item .duration-location {
-      font-size: 0.95em;
-      color: #b0b0b0;
-      /* Lighter grey for duration/location */
-      margin-bottom: 1rem;
-    }
-
-    .experience-item ul {
-      list-style: disc;
-      /* Use disc for bullet points */
-      margin-left: 1.5rem;
-      font-size: 1em;
-      color: var(--primary-text);
-    }
-
-    .experience-item ul li {
-      margin-bottom: 0.5rem;
-    }
-
-    .experience-item {
-      position: relative;
-      border-left: 4px solid transparent;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s, color 0.3s;
-    }
-
-    .experience-item:hover {
-      transform: translateX(8px);
-      background-color: var(--skill-item-hover-bg);
-      color: var(--skill-item-hover-text);
-      border-left: 4px solid var(--skill-item-hover-border);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-    }
-
-
-
-    /* End Experience Section Styling */
-
-
-    ul {
-      list-style: none;
-      /* Remove default list style */
-      padding-left: 0;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      background-color: var(--footer-bg);
-      color: var(--footer-text);
-      font-size: 0.9rem;
-    }
-
-    a {
-      color: var(--link-color);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    a:hover {
-      color: var(--accent-yellow);
-      /* Consistent hover color */
-    }
-
-    /* Floating Buttons */
-    .floating-btn,
-    .scroll-top {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      width: 50px;
-      height: 50px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 1.3rem;
-      color: var(--accent-yellow);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-      z-index: 999;
-      opacity: 1 !important;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .floating-btn {
-      right: 2rem;
-      background: var(--whatsapp-green);
-    }
-
-    .floating-btn i {
-      color: white;
-    }
-
-    .floating-btn:hover,
-    .scroll-top:hover {
-      transform: translateY(-5px) scale(1.08);
-      /* More pronounced hover */
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .scroll-top {
-      right: 6.5rem;
-      /* Adjusted position */
-      background: var(--header-bg-start);
-      opacity: 0;
-      /* Start hidden */
-      pointer-events: none;
-      /* Make it unclickable when hidden */
-      transition: opacity 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      /* Add opacity to transition */
-    }
-
-    .scroll-top i {
-      color: var(--accent-yellow);
-    }
-
-    .scroll-top.show {
-      opacity: 1;
-      /* Fully visible */
-      pointer-events: all;
-      /* Make it clickable when shown */
-    }
-
-    .scroll-top:hover {
-      transform: scale(1.1);
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Typed.js cursor styling */
-    .typed-cursor {
-      opacity: 1;
-      animation: typedjsBlink 0.7s infinite;
-      color: var(--accent-yellow);
-      /* Make cursor more prominent */
-    }
-
-    @keyframes typedjsBlink {
-      0% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0;
-      }
-
-      100% {
-        opacity: 1;
-      }
-    }
-
-    /* Project Cards Styling */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      /* Larger min width */
-      gap: 1.5rem;
-      /* More gap */
-      padding-top: 1.5rem;
-    }
-
-    .project-card {
-      background-color: var(--card-bg);
-      border-radius: 10px;
-      /* More rounded corners */
-      padding: 1.8rem;
-      /* More padding */
-      box-shadow: 0 6px 12px var(--card-shadow);
-      /* Stronger shadow */
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      /* Subtle border */
-    }
-
-    .project-card h3 {
-      color: var(--heading-color);
-      margin-bottom: 0.8rem;
-      font-size: 1.5em;
-      /* Slightly larger project title */
-    }
-
-    .project-card .project-description {
-      font-size: 1em;
-      margin-bottom: 1.2rem;
-      flex-grow: 1;
-      color: var(--primary-text);
-    }
-
-    .project-card .project-link {
-      display: inline-flex;
-      /* Use flex for icon alignment */
-      align-items: center;
-      justify-content: center;
-      background-color: var(--button-bg);
-      color: var(--button-text) !important;
-      padding: 0.8rem 1.2rem;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 1em;
-      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      margin-top: auto;
-      /* Push to bottom of card */
-    }
-
-    .project-card .project-link i {
-      margin-left: 0.5rem;
-      /* Space between text and icon */
-      font-size: 1.1em;
-    }
-
-    .project-card .project-link:hover {
-      background-color: #e0d100;
-      /* Darker yellow */
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .project-card:hover {
-      transform: translateX(8px);
-      background-color: var(--skill-item-hover-bg);
-      color: var(--skill-item-hover-text);
-      border-left: 4px solid var(--skill-item-hover-border);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-    }
-
-
-    /* Skills Section Hover Effects */
-    #skills ul {
-      list-style: none;
-      padding-left: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      /* Slightly larger min width */
-      gap: 1rem;
-      /* Consistent gap */
-    }
-
-    #skills ul li {
-      padding: 1.2rem 1.5rem;
-      /* More padding */
-      border-radius: 6px;
-      /* Consistent rounded corners */
-      transition: transform 0.2s ease-in-out, background-color 0.3s ease, color 0.3s ease, border-left 0.3s ease, box-shadow 0.3s ease;
-      cursor: default;
-      border-left: 4px solid transparent;
-      /* Thicker border */
-      background-color: var(--card-bg);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      /* Stronger initial shadow */
-      font-size: 1.05em;
-      /* Slightly larger text */
-    }
-
-    #skills ul li:hover {
-      transform: translateX(8px);
-      /* More pronounced slide */
-      background-color: var(--skill-item-hover-bg);
-      color: var(--skill-item-hover-text);
-      border-left: 4px solid var(--skill-item-hover-border);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-      /* Stronger hover shadow */
-    }
-
-    .experience-item:hover ul li,
-    .project-card:hover .project-description,
-    .certificate-item:hover p,
-    .certificate-item:hover h3 {
-      color: var(--skill-item-hover-text);
-    }
-
-
-    /* Contact Form Styling */
-    #contact form {
-      background-color: var(--card-bg);
-      padding: 2rem;
-      border-radius: 10px;
-      box-shadow: 0 6px 12px var(--card-shadow);
-      margin-top: 2rem;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      /* Subtle border */
-    }
-
-    #contact label {
-      display: block;
-      margin-bottom: 0.6rem;
-      font-weight: 600;
-      color: var(--primary-text);
-      font-size: 1em;
-    }
-
-    #contact input[type="text"],
-    #contact input[type="email"],
-    #contact textarea {
-      width: 100%;
-      padding: 0.9rem;
-      margin-bottom: 1.2rem;
-      border: 1px solid var(--form-border);
-      border-radius: 6px;
-      background-color: var(--primary-bg);
-      /* Use primary bg for inputs */
-      color: var(--primary-text);
-      font-size: 1em;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    #contact input[type="text"]:focus,
-    #contact input[type="email"]:focus,
-    #contact textarea:focus {
-      border-color: var(--form-focus-border);
-      box-shadow: 0 0 0 3px rgba(167, 217, 255, 0.3);
-      /* Lighter blue shadow for dark mode */
-      outline: none;
-    }
-
-    #contact button[type="submit"] {
-      background-color: var(--button-bg);
-      color: var(--button-text);
-      border: none;
-      padding: 0.8rem 2rem;
-      cursor: pointer;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 1.1em;
-      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      display: block;
-      /* Make button full width on small screens */
-      width: 100%;
-      max-width: 250px;
-      /* Limit width on larger screens */
-      margin: 0 auto;
-      /* Center the button */
-    }
-
-    #contact button[type="submit"]:hover {
-      background-color: #e0d100;
-      /* Darker yellow */
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Toast Notification */
-    .toast-notification {
-      visibility: hidden;
-      min-width: 280px;
-      /* Wider toast */
-      background-color: #333;
-      color: #fff;
-      text-align: center;
-      border-radius: 8px;
-      /* More rounded */
-      padding: 18px;
-      /* More padding */
-      position: fixed;
-      z-index: 10000;
-      /* Higher z-index */
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 30px;
-      font-size: 1em;
-      opacity: 0;
-      transition: opacity 0.5s ease-in-out, visibility 0.5s;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .toast-notification.show {
-      visibility: visible;
-      opacity: 1;
-    }
-
-    /* --- Certificates Section Styling --- */
-    .certificates-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      /* Slightly wider min width */
-      gap: 2rem;
-      /* Increased gap for better spacing */
-      padding-top: 2rem;
-    }
-
-    .certificate-item {
-      background-color: var(--card-bg);
-      border-radius: 12px;
-      /* More rounded corners */
-      padding: 1.5rem;
-      box-shadow: 0 8px 16px var(--card-shadow);
-      /* More pronounced shadow */
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      /* Slightly stronger subtle border */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      /* Center content horizontally */
-      justify-content: flex-start;
-      /* Align items to the top initially */
-    }
-
-    .certificate-item:hover {
-      transform: translateX(8px);
-      background-color: var(--skill-item-hover-bg);
-      color: var(--skill-item-hover-text);
-      border-left: 4px solid var(--skill-item-hover-border);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-    }
-
-
-    .certificate-item a {
-      text-decoration: none;
-      color: inherit;
-      display: block;
-      width: 100%;
-      /* Make the entire card clickable */
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .certificate-item img {
-      max-width: 80%;
-      /* Slightly smaller image for more balanced layout */
-      height: auto;
-      border-radius: 10px;
-      /* More rounded image corners */
-      margin-bottom: 1rem;
-      object-fit: contain;
-      /* Ensure full image is visible without cropping */
-      border: 2px solid var(--form-border);
-      transition: border-color 0.3s ease;
-    }
-
-    .certificate-item:hover img {
-      border-color: var(--accent-yellow);
-    }
-
-    .certificate-item h3 {
-      color: var(--heading-color);
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .certificate-item p {
-      font-size: 0.95rem;
-      color: #b0b0b0;
-      margin-bottom: 0;
-      /* Adjust spacing */
-    }
-
-    /* Responsive adjustments for certificates */
-    @media (max-width: 768px) {
-      .certificates-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .certificate-item img {
-        max-width: 90%;
-      }
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-      header {
-        padding: 2rem 1rem;
-      }
-
-      header h1 {
-        font-size: 2.2rem;
-      }
-
-      header p {
-        font-size: 1rem;
-      }
-
-      /* Mobile Navigation */
-      nav {
-        justify-content: space-between;
-        /* Hamburger on one side, maybe logo on other */
-      }
-
-      nav ul {
-        display: none;
-        /* Hide desktop nav */
-      }
-
-      .hamburger {
-        display: block;
-        /* Show hamburger icon */
-      }
-
-      section {
-        padding: 3rem 1rem;
-        /* Adjust section padding */
-      }
-
-      h2 {
-        font-size: 2rem;
-        margin-bottom: 2rem;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-        /* Single column on smaller screens */
-      }
-
-      #skills ul {
-        grid-template-columns: 1fr;
-        /* Single column on smaller screens */
-      }
-
-      .floating-btn {
-        font-size: 1.2rem;
-        padding: 0.8rem;
-        bottom: 1.5rem;
-        right: 1.5rem;
-      }
-
-      .scroll-top {
-        font-size: 1.2rem;
-        padding: 0.8rem;
-        bottom: 1.5rem;
-        right: 5rem;
-        /* Adjust if floating button overlaps */
-      }
-    }
-
-    @media (max-width: 480px) {
-      header h1 {
-        font-size: 1.8rem;
-      }
-
-      .profile-img {
-        width: 100px;
-        height: 100px;
-      }
-
-      .resume-btn a {
-        padding: 0.6rem 1.2rem;
-        font-size: 1em;
-      }
-
-      h2 {
-        font-size: 1.8rem;
-      }
-
-      #about p {
-        font-size: 0.95em;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishi Shankar | Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config for Custom Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            400: '#22d3ee', // Cyan
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            purple: '#a855f7',
+                            pink: '#ec4899'
+                        },
+                        dark: {
+                            900: '#09090b', // Deep Zinc
+                            800: '#18181b',
+                            700: '#27272a'
+                        }
+                    },
+                    animation: {
+                        float: "float 6s ease-in-out infinite",
+                        blob: "blob 7s infinite",
+                        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                    },
+                    keyframes: {
+                        float: {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(-15px)" },
+                        },
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                            "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { 
+            background-color: #09090b; 
+            color: #a1a1aa; 
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar for Dark Theme */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        
+        /* Dark Glassmorphism */
+        .glass-nav { 
+            background: rgba(9, 9, 11, 0.7); 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .dark-card { 
+            background: rgba(24, 24, 27, 0.6); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.05); 
+            /* Fix: Override AOS slow transition specifically for transform to make hover uniform & snappy */
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.3s ease, 
+                        border-color 0.3s ease, 
+                        background 0.3s ease,
+                        opacity 0.8s ease !important;
+            position: relative;
+        }
+        .dark-card:hover {
+            transform: translateY(-10px) scale(1.02) !important; /* Added !important to override AOS animation block */
+            background: rgba(24, 24, 27, 0.9);
+            z-index: 10; /* Ensures the popped card stays above others */
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5); /* Thoda extra dark shadow uthne ke time */
+        }
+        
+        /* Custom Hover Glows for different categories */
+        .hover-glow-cyan:hover {
+            border-color: rgba(34, 211, 238, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.15);
+        }
+        .hover-glow-purple:hover {
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.15);
+        }
+        .hover-glow-pink:hover {
+            border-color: rgba(236, 72, 153, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(236, 72, 153, 0.15);
+        }
+        .hover-glow-white:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Nav Link Hover Effect */
+        .nav-link { position: relative; color: #d4d4d8; font-weight: 500; transition: color 0.3s ease;}
+        .nav-link::after {
+            content: ''; 
+            position: absolute; 
+            width: 0; 
+            height: 2px; 
+            bottom: -4px; 
+            left: 0;
+            background: linear-gradient(90deg, #22d3ee, #a855f7); 
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover { color: #fff; }
+
+        /* Custom selection color */
+        ::selection {
+            background-color: rgba(34, 211, 238, 0.2);
+            color: #22d3ee;
+        }
+        
+        /* Subtle Dark Grid Background */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* Gradient Text Utility */
+        .text-gradient {
+            background: linear-gradient(to right, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
 </head>
+<body class="antialiased bg-grid">
 
-<body>
-  <header>
-    <img src="images/profile.jpg" alt="Profile Picture" class="profile-img" />
-    <h1>Rishi Shankar</h1>
-    <p><span id="typed-tagline"></span></p>
-    <div class="resume-btn">
-      <a href="resume.pdf" download>Download Resume</a>
-    </div>
-  </header>
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="font-heading text-2xl font-bold tracking-tight text-white z-50 flex items-center">
+                <span class="text-brand-400">&lt;</span>Rishi<span class="text-brand-400">/&gt;</span>
+            </a>
 
-  <nav>
-    <div class="hamburger" id="hamburger">
-      <i class="fas fa-bars"></i>
-    </div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#certificates">Certificates</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8">
+                <ol class="flex space-x-8 text-sm">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ol>
+                <a href="resume.pdf" download class="relative inline-flex h-10 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-dark-900 group">
+                    <span class="absolute inset-0 bg-gradient-to-r from-brand-400 to-brand-purple animate-[spin_3s_linear_infinite]"></span>
+                    <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-dark-900 px-6 text-sm font-medium text-white backdrop-blur-3xl group-hover:bg-dark-800 transition-colors">
+                        Resume
+                    </span>
+                </a>
+            </nav>
 
-  <section id="about" data-aos="fade-up">
-    <h2>About Me</h2>
-    <p>
-      I had done my Engineering degree in Electronics and Communication Engineering from NIT Patna.
-      Throughout my academic journey, I have developed a strong foundation in core ECE subjects such as digital
-      electronics, analog electronics, wireless communication, microwave engineering, IoT and MATLAB. Alongside, I
-      have cultivated a deep passion for Artificial
-      Intelligence and have successfully completed numerous AI projects using frameworks and tools like
-      TensorFlow, Scikit-learn, and YOLO.
-    </p>
-    <p>
-      My skill set bridges traditional electronics and cutting-edge AI technologies, allowing me to approach
-      problems with a unique perspective. I am highly motivated to build a career in the AI domain and
-      continuously seek opportunities to expand my knowledge and contribute to innovative projects in this
-      exciting field.
-    </p>
-  </section>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white text-2xl z-50 focus:outline-none" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
 
-  <section id="experience" data-aos="fade-up">
-    <h2>Experience</h2>
-    <div class="experience-grid">
-      <div class="experience-item" data-aos="fade-up" data-aos-delay="50">
-        <h3 class="role-company">DATA SCIENCE INTERN | Brain O Vision Solutions India Pvt Ltd.</h3>
-        <p class="duration-location">Hyderabad | Jan 2025 - June 2025</p>
-        <ul>
-          <li>Developed a CNN-based image classification model to identify potato leaf diseases. Handled data
-            preprocessing, augmentation, and model training to achieve high prediction accuracy.</li>
-          <li>Tools: Python, FastAPI, TensorFlow, and Keras.</li>
-        </ul>
-      </div>
-      <div class="experience-item" data-aos="fade-up" data-aos-delay="100">
-        <h3 class="role-company">SUMMER INTERN | Pregrad</h3>
-        <p class="duration-location">Remote | Jun 2023 - Sept 2023</p>
-        <ul>
-          <li>Learned core AI/ML concepts over a three-month program. Built a movie recommendation system using a
-            5,000-entry dataset with content-based filtering and similarity measures.</li>
-          <li>Tools: Python, Pandas, Numpy, Matplotlib, Scikit-learn.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+        <!-- Mobile Menu Overlay -->
+        <div class="fixed inset-0 bg-dark-900 z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center h-screen border-l border-white/10" id="mobile-menu">
+            <ol class="flex flex-col space-y-6 text-xl text-center font-heading font-medium">
+                <li><a href="#about" class="mobile-link text-zinc-400 hover:text-white transition">About</a></li>
+                <li><a href="#experience" class="mobile-link text-zinc-400 hover:text-white transition">Experience</a></li>
+                <li><a href="#skills" class="mobile-link text-zinc-400 hover:text-white transition">Skills</a></li>
+                <li><a href="#projects" class="mobile-link text-zinc-400 hover:text-white transition">Projects</a></li>
+                <li><a href="#certificates" class="mobile-link text-zinc-400 hover:text-white transition">Certificates</a></li>
+                <li><a href="#contact" class="mobile-link text-zinc-400 hover:text-white transition">Contact</a></li>
+                <li>
+                    <a href="resume.pdf" download class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mt-4">
+                        <span class="absolute inset-0 bg-gradient-to-r from-brand-400 to-brand-purple"></span>
+                        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-dark-900 px-8 font-medium text-white">
+                            Download Resume
+                        </span>
+                    </a>
+                </li>
+            </ol>
+        </div>
+    </header>
 
-  </section>
-  <section id="skills" data-aos="fade-right">
-    <h2>Skills</h2>
-    <ul>
-      <li data-aos="fade-up" data-aos-delay="50">Languages: C++, Python, C, Java, HTML, CSS</li>
-      <li data-aos="fade-up" data-aos-delay="100">Developer Tools: VS code, Anaconda, Kaggle, GitHub, IntelliJ, Google
-        Colaboratory, Git</li>
-      <li data-aos="fade-up" data-aos-delay="150">Frameworks: Speech Recognition, Scikit-Learn, Mlib, TensorFlow,
-        Pandas, Numpy, OpenCV</li>
-      <li data-aos="fade-up" data-aos-delay="200">Cloud/Databases: MySQL, Amazon Web Services</li>
-      <li data-aos="fade-up" data-aos-delay="250">Soft Skills: Communication, Leadership, Problem-Solving, Teamwork,
-        Time Management, Strategic Thinking</li>
-      <li data-aos="fade-up" data-aos-delay="300">Coursework: DSA, OOP, OS, DBMS, Computer Networks, MATLAB, Machine
-        Learning, Digital Signal and Processing, Digital Electronics, AI</li>
-      <li data-aos="fade-up" data-aos-delay="350">Areas of Interest: Machine Learning Algorithms, Artificial
-        Intelligence Data Science, Data Structures and Algorithms</li>
-    </ul>
-  </section>
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 md:px-12 lg:px-24">
+        
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col justify-center pt-20 relative">
+            <!-- Glowing Orbs (Aurora Effect) -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-purple/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob z-0"></div>
+            <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-brand-400/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000 z-0"></div>
+            <div class="absolute -bottom-10 left-1/2 w-96 h-96 bg-brand-pink/10 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000 z-0"></div>
 
-  <section id="projects" data-aos="zoom-in">
-    <h2>Projects</h2>
-    <div class="projects-grid">
-      <div class="project-card" data-aos="fade-up">
-        <h3>Potato Disease Classification</h3>
-        <p class="project-description">A CNN model using TensorFlow to classify diseases in potato plant leaves
-          from images.</p>
-        <a href="https://github.com/rishishankar-03/Potato_Disease_Classiffication_using_CNN_and_Tensorflow.git"
-          target="_blank" class="project-link">View on GitHub <i class="fab fa-github"></i></a>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-        <h3>AI Resume Analyzer</h3>
-        <p class="project-description">An NLP-based tool to parse resumes, extract key information, and help in
-          screening processes.</p>
-        <a href="https://github.com/rishishankar-03/AI_Resume_Analyzer.git" target="_blank" class="project-link">View on
-          GitHub <i class="fab fa-github"></i></a>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-        <h3>JARVIS – Virtual Assistant</h3>
-        <p class="project-description">A Python-based virtual desktop assistant capable of performing various
-          automated tasks.</p>
-        <a href="https://github.com/rishishankar-03/JARVIS_Virtual_AI_Desktop_Assisstant.git" target="_blank"
-          class="project-link">View on GitHub <i class="fab fa-github"></i></a>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-        <h3>Breast Cancer Detection</h3>
-        <p class="project-description">Machine learning model to predict breast cancer occurrence based on
-          diagnostic measurements.</p>
-        <a href="https://github.com/rishishankar-03/Breast_Cancer_Detection.git" target="_blank"
-          class="project-link">View on GitHub <i class="fab fa-github"></i></a>
-      </div>
-      <div class="project-card" data-aos="fade-up" data-aos-delay="400">
-        <h3>Movie Recommendation System</h3>
-        <p class="project-description">A system suggesting movies to users based on collaborative filtering and
-          content-based techniques.</p>
-        <a href="https://github.com/rishishankar-03/Movie_Reccommendation_System.git" target="_blank"
-          class="project-link">View on GitHub <i class="fab fa-github"></i></a>
-      </div>
-    </div>
-  </section>
-  <section id="certificates" data-aos="fade-up">
-    <h2>Certificates</h2>
-    <div class="certificates-grid">
-      <div class="certificate-item" data-aos="fade-up" data-aos-delay="50">
-        <a href="images/6.png" target="_blank" title="View Internship Completion Certificate">
-          <img src="images/6.png" alt="Internship Completion Certificate" loading="lazy">
-          <h3>Internship Completion</h3>
-          <p>Issued by Brain O Vision Solutions India Pvt. Ltd. </p>
-        </a>
-      </div>
-      <div class="certificate-item" data-aos="fade-up" data-aos-delay="100">
-        <a href="images/1.jpeg" target="_blank" title="View Course Completion Certificate">
-          <img src="images/1.jpeg" alt="Internship Completion Certificate" loading="lazy">
-          <h3>Course Completion</h3>
-          <p>Issued by Pregrad</p>
-        </a>
-      </div>
-      <div class="certificate-item" data-aos="fade-up" data-aos-delay="150">
-        <a href="images/2.jpeg" target="_blank" title="View Project Completion Certificate">
-          <img src="images/2.jpeg" alt="Project Completion Certificate" loading="lazy">
-          <h3>Project Completion</h3>
-          <p>Issued by Pregrad</p>
-        </a>
-      </div>
-      <div class="certificate-item" data-aos="fade-up" data-aos-delay="200">
-        <a href="images/3.jpg" target="_blank" title="View NPTEL Python Certificate">
-          <img src="images/3.jpg" alt="NPTEL Python Programming Certificate" loading="lazy">
-          <h3>NPTEL: The Joy of Computing using Python</h3>
-          <p>Issued by NPTEL</p>
-        </a>
-      </div>
-      <div class="certificate-item" data-aos="fade-up" data-aos-delay="250">
-        <a href="images/4.jpg" target="_blank" title="View NPTEL Cloud Computing Certificate">
-          <img src="images/4.jpg" alt="NPTEL Cloud Computing Certificate" loading="lazy">
-          <h3>NPTEL: Cloud Computing</h3>
-          <p>Issued by NPTEL</p>
-        </a>
-      </div>
-      <div class="certificate-item" data-aos="fade-up" data-aos-delay="300">
-        <a href="images/5.jpg" target="_blank" title="View NPTEL IoT Certificate">
-          <img src="images/5.jpg" alt="NPTEL Internet of Things (IoT) Certificate" loading="lazy">
-          <h3>NPTEL: Internet of Things (IoT)</h3>
-          <p>Issued by NPTEL</p>
-        </a>
-      </div>
-    </div>
-  </section>
+            <div class="z-10 mt-10 max-w-4xl relative">
+                <div class="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6" data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-zinc-300 font-medium tracking-wide text-sm flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-brand-400 mr-2 animate-pulse"></span> Welcome to my portfolio
+                    </p>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-4 tracking-tight leading-tight" data-aos="fade-up" data-aos-delay="200">
+                    Hi, I'm <br/><span class="text-gradient">Rishi Shankar.</span>
+                </h1>
+                <h2 class="text-2xl md:text-4xl font-heading font-medium text-zinc-400 mb-8" data-aos="fade-up" data-aos-delay="300">
+                    I am <span id="typed-output" class="text-white"></span>
+                </h2>
+                <p class="max-w-2xl text-lg text-zinc-400 mb-10 leading-relaxed font-light" data-aos="fade-up" data-aos-delay="400">
+                    An Electronics and Communication Engineering graduate bridging the gap between traditional hardware and cutting-edge Artificial Intelligence. Building data-driven solutions for tomorrow.
+                </p>
+                <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="500">
+                    <a href="#contact" class="px-8 py-4 bg-white text-dark-900 font-semibold rounded-lg hover:bg-zinc-200 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_10px_30px_rgba(255,255,255,0.5)] hover:-translate-y-2 hover:scale-105 text-center">
+                        Get In Touch
+                    </a>
+                    <a href="#projects" class="px-8 py-4 bg-dark-800 border border-white/10 text-white font-medium rounded-lg hover:border-brand-400 hover:text-brand-400 transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(34,211,238,0.4)] hover:-translate-y-2 hover:scale-105 text-center">
+                        View Projects
+                    </a>
+                </div>
+            </div>
+        </section>
 
-  <section id="contact" data-aos="fade-left">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:rishishankar03@gmail.com">rishishankar03@gmail.com</a></p>
-    <p>Phone: +91 7992435670</p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/rishishankar0306/" target="_blank">Rishi Shankar</a></p>
-    <p>GitHub: <a href="https://github.com/rishishankar-03" target="_blank">@rishishankar-03</a></p>
+        <!-- About Section -->
+        <section id="about" class="py-24 md:py-32 relative">
+            <div class="flex items-center mb-12" data-aos="fade-right">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">About Me</h2>
+                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-6"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-5 gap-12 items-center">
+                <div class="md:col-span-3 space-y-6 text-lg text-zinc-400 leading-relaxed font-light" data-aos="fade-up">
+                    <p>
+                        Hello! My name is Rishi and I hold an Engineering degree in Electronics and Communication Engineering from <strong class="text-white font-medium">NIT Patna</strong>. 
+                    </p>
+                    <p>
+                        Throughout my academic journey, I have developed a strong foundation in core ECE subjects such as digital & analog electronics, wireless communication, microwave engineering, IoT, and MATLAB. Alongside, I have cultivated a deep passion for <strong class="text-brand-400 font-medium">Artificial Intelligence</strong> and have successfully completed numerous AI projects using frameworks like TensorFlow, Scikit-learn, and YOLO.
+                    </p>
+                    <p>
+                        My skill set bridges traditional electronics and cutting-edge AI technologies, allowing me to approach problems with a unique perspective. I am highly motivated to build a career in the AI/Data Science domain and continuously seek opportunities to expand my knowledge.
+                    </p>
+                </div>
+                
+                <div class="md:col-span-2 relative group" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-400 to-brand-purple rounded-2xl blur-xl opacity-30 animate-pulse-slow"></div>
+                    <div class="relative aspect-square w-full max-w-[280px] md:max-w-[340px] mx-auto rounded-2xl transition-all duration-500 transform z-10 animate-float border border-white/10 overflow-hidden bg-dark-800 shadow-[0_0_30px_rgba(34,211,238,0.1)] group-hover:shadow-[0_0_40px_rgba(34,211,238,0.25)] group-hover:-translate-y-2 group-hover:scale-[1.02]">
+                        <img src="images/profile.jpg" alt="Rishi Shankar" class="w-full h-full object-cover relative z-10 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent z-20 pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <form id="contactForm" action="https://formspree.io/f/mblonbvv" method="POST">
-      <label for="name">Name:</label>
-      <input type="text" id="name" name="name" required>
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 md:py-32">
+            <div class="flex items-center mb-12" data-aos="fade-right">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Experience</h2>
+                <div class="h-px bg-gradient-to-r from-brand-purple/50 to-transparent w-full ml-6"></div>
+            </div>
 
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required>
+            <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
+                
+                <!-- Experience 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-up">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-brand-400 bg-dark-900 text-brand-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_10px_rgba(34,211,238,0.3)] z-10">
+                        <i class="fas fa-briefcase text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] dark-card hover-glow-cyan p-6 md:p-8 rounded-2xl ml-4 md:ml-0">
+                        <div class="flex flex-col mb-4">
+                            <span class="text-brand-400 text-sm font-medium mb-1">Jan 2025 - June 2025 • Hyderabad</span>
+                            <h3 class="text-xl font-heading font-bold text-white">Data Science Intern</h3>
+                            <h4 class="text-zinc-400 mt-1">Brain O Vision Solutions India</h4>
+                        </div>
+                        <ul class="list-none space-y-3 text-zinc-400 font-light text-sm">
+                            <li class="flex items-start"><i class="fas fa-angle-right text-brand-400 mt-1 mr-3"></i> Developed a CNN-based image classification model to identify potato leaf diseases.</li>
+                            <li class="flex items-start"><i class="fas fa-angle-right text-brand-400 mt-1 mr-3"></i> Handled data preprocessing, augmentation, and model training to achieve high prediction accuracy.</li>
+                            <li class="flex items-start"><i class="fas fa-code text-brand-400 mt-1 mr-3"></i> <span class="text-zinc-200 mr-1">Tools:</span> Python, FastAPI, TensorFlow, Keras.</li>
+                        </ul>
+                    </div>
+                </div>
 
-      <label for="message">Message:</label>
-      <textarea id="message" name="message" rows="5" required></textarea>
+                <!-- Experience 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-dark-900 text-zinc-500 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 group-hover:border-brand-purple group-hover:text-brand-purple transition-colors">
+                        <i class="fas fa-laptop text-sm"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] dark-card hover-glow-purple p-6 md:p-8 rounded-2xl ml-4 md:ml-0">
+                        <div class="flex flex-col mb-4">
+                            <span class="text-brand-purple text-sm font-medium mb-1">Jun 2023 - Sept 2023 • Remote</span>
+                            <h3 class="text-xl font-heading font-bold text-white">Summer Intern</h3>
+                            <h4 class="text-zinc-400 mt-1">Pregrad</h4>
+                        </div>
+                        <ul class="list-none space-y-3 text-zinc-400 font-light text-sm">
+                            <li class="flex items-start"><i class="fas fa-angle-right text-brand-purple mt-1 mr-3"></i> Learned core AI/ML concepts over a three-month program.</li>
+                            <li class="flex items-start"><i class="fas fa-angle-right text-brand-purple mt-1 mr-3"></i> Built a movie recommendation system using a 5,000-entry dataset with content-based filtering.</li>
+                            <li class="flex items-start"><i class="fas fa-code text-brand-purple mt-1 mr-3"></i> <span class="text-zinc-200 mr-1">Tools:</span> Python, Pandas, Numpy, Matplotlib, Scikit-learn.</li>
+                        </ul>
+                    </div>
+                </div>
 
-      <button type="submit">Send Message</button>
-    </form>
+            </div>
+        </section>
 
-  </section>
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 md:py-32">
+            <div class="flex items-center mb-12" data-aos="fade-right">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Skills & Expertise</h2>
+                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-6"></div>
+            </div>
 
-  <footer>
-    <p>&copy; 2025 - 2026 Rishi Shankar</p>
-  </footer>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Category 1 -->
+                <div class="dark-card hover-glow-cyan p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-400 group-hover:scale-110 group-hover:border-brand-400/50 transition-all">
+                            <i class="fas fa-code text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white">Languages</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">Python</span>
+                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">C++</span>
+                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">C</span>
+                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">Java</span>
+                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">HTML</span>
+                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">CSS</span>
+                    </div>
+                </div>
 
-  
-  <a href="#" class="scroll-top" id="scrollTopBtn" title="Back to Top"><i class="fas fa-arrow-up"></i></a>
+                <!-- Category 2 -->
+                <div class="dark-card hover-glow-purple p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-purple group-hover:scale-110 group-hover:border-brand-purple/50 transition-all">
+                            <i class="fas fa-layer-group text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white">Frameworks</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">TensorFlow</span>
+                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Scikit-Learn</span>
+                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">OpenCV</span>
+                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Pandas</span>
+                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Numpy</span>
+                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Mlib</span>
+                    </div>
+                </div>
 
-  <div id="toastNotification" class="toast-notification"></div>
+                <!-- Category 3 -->
+                <div class="dark-card hover-glow-pink p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-pink group-hover:scale-110 group-hover:border-brand-pink/50 transition-all">
+                            <i class="fas fa-terminal text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white">Tools & Cloud</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">VS Code</span>
+                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">Git/GitHub</span>
+                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">Colab</span>
+                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">MySQL</span>
+                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">AWS</span>
+                    </div>
+                </div>
+                
+                <!-- Category 4 (Full Width) -->
+                <div class="dark-card hover-glow-white p-6 rounded-2xl md:col-span-2 lg:col-span-3 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-white group-hover:scale-110 group-hover:border-white/50 transition-all">
+                            <i class="fas fa-graduation-cap text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white">Core Coursework</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Data Structures & Algorithms</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Object Oriented Programming</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">DBMS</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Operating Systems</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Computer Networks</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Machine Learning</span>
+                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Digital Electronics</span>
+                    </div>
+                </div>
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-  <script>
-    AOS.init({
-      duration: 800, // global duration for AOS animations
-      once: false, // animations only happen once
-      mirror: true,
-      anchorPlacement: 'bottom-top'
-    });
+            </div>
+        </section>
 
-    // Scroll-to-Top Button
-    const scrollTopBtn = document.getElementById('scrollTopBtn');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        scrollTopBtn.classList.add('show');
-      } else {
-        scrollTopBtn.classList.remove('show');
-      }
-    });
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 md:py-32 relative">
+            <div class="absolute right-0 top-1/2 w-96 h-96 bg-brand-400/10 rounded-full mix-blend-screen filter blur-[120px] -z-10"></div>
+            
+            <div class="flex items-center mb-12" data-aos="fade-right">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Projects</h2>
+                <div class="h-px bg-gradient-to-r from-brand-purple/50 to-transparent w-full ml-6"></div>
+            </div>
 
-    // Typed.js Initialization
-    if (document.getElementById('typed-tagline')) {
-      var typed = new Typed('#typed-tagline', {
-        strings: ["B.Tech in ECE @ NIT Patna", "Aspiring Data Scientist", "AI/ML Enthusiast"],
-        typeSpeed: 50,
-        backSpeed: 25,
-        loop: true,
-        showCursor: true,
-        cursorChar: '|',
-        smartBackspace: true
-      });
-    }
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="dark-card hover-glow-cyan rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/Potato_Disease_Classiffication_using_CNN_and_Tensorflow.git" target="_blank" class="text-brand-400 hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                    </div>
+                    <div class="w-14 h-14 bg-brand-400/10 border border-brand-400/20 rounded-xl flex items-center justify-center text-brand-400 text-2xl mb-6">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Potato Disease Classification</h3>
+                    <p class="text-sm text-zinc-400 mb-6 flex-1 font-light">A CNN model using TensorFlow to classify diseases in potato plant leaves from images, achieving high accuracy in disease detection.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium text-brand-400 mt-auto pt-4 border-t border-white/5">
+                        <span>#CNN</span> <span>#TensorFlow</span> <span>#Python</span>
+                    </div>
+                </div>
 
-    // Contact Form Submission (using Formspree) with Toast Notification
-    const contactForm = document.getElementById('contactForm');
-    const toastNotification = document.getElementById('toastNotification');
+                <!-- Project 2 -->
+                <div class="dark-card hover-glow-purple rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/AI_Resume_Analyzer.git" target="_blank" class="text-brand-purple hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                    </div>
+                    <div class="w-14 h-14 bg-brand-purple/10 border border-brand-purple/20 rounded-xl flex items-center justify-center text-brand-purple text-2xl mb-6">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">AI Resume Analyzer</h3>
+                    <p class="text-sm text-zinc-400 mb-6 flex-1 font-light">An NLP-based tool to parse resumes, extract key information automatically, and assist recruiters in the screening process effectively.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium text-brand-purple mt-auto pt-4 border-t border-white/5">
+                        <span>#NLP</span> <span>#Python</span> <span>#MachineLearning</span>
+                    </div>
+                </div>
 
-    contactForm.addEventListener('submit', async (event) => {
-      event.preventDefault(); // Prevent default form submission
+                <!-- Project 3 -->
+                <div class="dark-card hover-glow-pink rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/JARVIS_Virtual_AI_Desktop_Assisstant.git" target="_blank" class="text-brand-pink hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                    </div>
+                    <div class="w-14 h-14 bg-brand-pink/10 border border-brand-pink/20 rounded-xl flex items-center justify-center text-brand-pink text-2xl mb-6">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">JARVIS – Assistant</h3>
+                    <p class="text-sm text-zinc-400 mb-6 flex-1 font-light">A Python-based virtual desktop assistant capable of performing various automated tasks, voice recognition, and system operations.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium text-brand-pink mt-auto pt-4 border-t border-white/5">
+                        <span>#Python</span> <span>#SpeechRec</span> <span>#Automation</span>
+                    </div>
+                </div>
 
-      const formData = new FormData(contactForm);
-      const response = await fetch(contactForm.action, {
-        method: contactForm.method,
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
+                <!-- Project 4 -->
+                <div class="dark-card hover-glow-cyan rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="100">
+                     <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/Breast_Cancer_Detection.git" target="_blank" class="text-brand-400 hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                    </div>
+                    <div class="w-14 h-14 bg-brand-400/10 border border-brand-400/20 rounded-xl flex items-center justify-center text-brand-400 text-2xl mb-6">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Breast Cancer Detection</h3>
+                    <p class="text-sm text-zinc-400 mb-6 flex-1 font-light">A machine learning model developed to predict breast cancer occurrence based on complex diagnostic measurements and datasets.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium text-brand-400 mt-auto pt-4 border-t border-white/5">
+                        <span>#Scikit-Learn</span> <span>#DataScience</span>
+                    </div>
+                </div>
 
-      if (response.ok) {
-        showToast('Message sent successfully!');
-        contactForm.reset(); // Clear the form
-      } else {
-        showToast('Failed to send message. Please try again.');
-      }
-    });
+                <!-- Project 5 -->
+                <div class="dark-card hover-glow-purple rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/Movie_Reccommendation_System.git" target="_blank" class="text-brand-purple hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                    </div>
+                    <div class="w-14 h-14 bg-brand-purple/10 border border-brand-purple/20 rounded-xl flex items-center justify-center text-brand-purple text-2xl mb-6">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-white mb-3">Movie Recommendation</h3>
+                    <p class="text-sm text-zinc-400 mb-6 flex-1 font-light">A sophisticated recommendation system suggesting movies to users based on collaborative filtering and content-based similarity techniques.</p>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium text-brand-purple mt-auto pt-4 border-t border-white/5">
+                        <span>#Numpy</span> <span>#Algorithms</span> <span>#Python</span>
+                    </div>
+                </div>
 
-    function showToast(message) {
-      toastNotification.textContent = message;
-      toastNotification.classList.add('show');
-      setTimeout(() => {
-        toastNotification.classList.remove('show');
-      }, 3000); // Hide after 3 seconds
-    }
+            </div>
 
-    // Smooth Scroll for Navigation Links
-    document.querySelectorAll('nav .nav-links a').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault(); // Prevent default hash jump
+            <!-- View More Projects Button -->
+            <div class="mt-16 flex justify-center" data-aos="fade-up">
+                <a href="https://github.com/rishishankar-03" target="_blank" class="px-8 py-4 bg-dark-800 border border-white/10 text-white font-medium rounded-full hover:border-white/50 hover:bg-dark-700 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group">
+                    <span>View More Projects</span>
+                    <i class="fab fa-github text-xl group-hover:scale-110 transition-transform"></i>
+                </a>
+            </div>
+        </section>
 
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
+        <!-- Certificates Section -->
+        <section id="certificates" class="py-24 md:py-32">
+            <div class="flex items-center mb-12" data-aos="fade-right">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Certifications</h2>
+                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-6"></div>
+            </div>
 
-        if (targetElement) {
-          // Close mobile menu if open
-          const nav = document.querySelector('nav');
-          const navLinks = document.getElementById('navLinks');
-          if (nav.classList.contains('active')) {
-            nav.classList.remove('active');
-            navLinks.classList.remove('show-menu');
-          }
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Certs -->
+                <a href="images/6.png" target="_blank" class="dark-card hover-glow-cyan p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up">
+                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-400 group-hover:text-brand-400 transition-colors bg-dark-900">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-400 transition">Internship Completion</h3>
+                        <p class="text-xs text-zinc-500 mt-1">Brain O Vision Solutions</p>
+                    </div>
+                </a>
+                
+                <a href="images/1.jpeg" target="_blank" class="dark-card hover-glow-purple p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-purple group-hover:text-brand-purple transition-colors bg-dark-900">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-purple transition">Course Completion</h3>
+                        <p class="text-xs text-zinc-500 mt-1">Pregrad</p>
+                    </div>
+                </a>
 
-          targetElement.scrollIntoView({
-            behavior: 'smooth'
-          });
-        }
-      });
-    });
+                <a href="images/2.jpeg" target="_blank" class="dark-card hover-glow-pink p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-pink group-hover:text-brand-pink transition-colors bg-dark-900">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-pink transition">Project Completion</h3>
+                        <p class="text-xs text-zinc-500 mt-1">Pregrad</p>
+                    </div>
+                </a>
 
-    // Hamburger Menu Toggle (Mobile Nav)
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-    const nav = document.querySelector('nav'); // Get the nav element itself
+                <a href="images/3.jpg" target="_blank" class="dark-card hover-glow-cyan p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-400 group-hover:text-brand-400 transition-colors bg-dark-900">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-400 transition">Joy of Computing (Python)</h3>
+                        <p class="text-xs text-zinc-500 mt-1">NPTEL</p>
+                    </div>
+                </a>
 
-    hamburger.addEventListener('click', () => {
-      nav.classList.toggle('active'); // Toggle 'active' class on the nav element
-      navLinks.classList.toggle('show-menu'); // Toggle 'show-menu' for animation
-    });
+                <a href="images/4.jpg" target="_blank" class="dark-card hover-glow-purple p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-purple group-hover:text-brand-purple transition-colors bg-dark-900">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-purple transition">Cloud Computing</h3>
+                        <p class="text-xs text-zinc-500 mt-1">NPTEL</p>
+                    </div>
+                </a>
 
-    // Close mobile menu when a link is clicked
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('active');
-        navLinks.classList.remove('show-menu');
-      });
-    });
-  </script>
+                <a href="images/5.jpg" target="_blank" class="dark-card hover-glow-pink p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-pink group-hover:text-brand-pink transition-colors bg-dark-900">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-pink transition">Internet of Things (IoT)</h3>
+                        <p class="text-xs text-zinc-500 mt-1">NPTEL</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 md:py-32 relative">
+            <div class="absolute left-0 bottom-0 w-[500px] h-[500px] bg-brand-purple/10 rounded-full mix-blend-screen filter blur-[150px] -z-10"></div>
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6" data-aos="fade-up">Let's Connect</h2>
+                <p class="text-lg text-zinc-400 mb-8 font-light" data-aos="fade-up" data-aos-delay="100">
+                    Have an idea for a project or looking for a tech enthusiast? My inbox is always open.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-sm font-medium" data-aos="fade-up" data-aos-delay="200">
+                    <a href="mailto:rishishankar03@gmail.com" class="text-zinc-300 hover:text-white transition flex items-center bg-dark-800 px-6 py-3 rounded-full border border-white/5 hover:border-brand-400">
+                        <i class="fas fa-envelope mr-3 text-brand-400"></i>rishishankar03@gmail.com
+                    </a>
+                    <a href="tel:+917992435670" class="text-zinc-300 hover:text-white transition flex items-center bg-dark-800 px-6 py-3 rounded-full border border-white/5 hover:border-brand-purple">
+                        <i class="fas fa-phone mr-3 text-brand-purple"></i>+91 7992435670
+                    </a>
+                </div>
+            </div>
+
+            <!-- Formspree Integration -->
+            <div class="max-w-xl mx-auto dark-card hover-glow-cyan p-8 rounded-2xl border-t border-t-white/10" data-aos="fade-up" data-aos-delay="300">
+                <form id="contactForm" action="https://formspree.io/f/mblonbvv" method="POST" class="space-y-5">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-zinc-400 mb-2">Name</label>
+                        <input type="text" id="name" name="name" required class="w-full bg-dark-900/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-400 transition-colors placeholder-zinc-600" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-zinc-400 mb-2">Email</label>
+                        <input type="email" id="email" name="email" required class="w-full bg-dark-900/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-purple transition-colors placeholder-zinc-600" placeholder="john@example.com">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-zinc-400 mb-2">Message</label>
+                        <textarea id="message" name="message" rows="4" required class="w-full bg-dark-900/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-pink transition-colors resize-none placeholder-zinc-600" placeholder="Hi Rishi, I'd like to talk about..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full relative inline-flex h-12 overflow-hidden rounded-lg p-[1px] mt-2 group">
+                        <span class="absolute inset-0 bg-gradient-to-r from-brand-400 via-brand-purple to-brand-pink opacity-70 group-hover:opacity-100 transition-opacity"></span>
+                        <span class="inline-flex h-full w-full items-center justify-center rounded-lg bg-dark-900 px-8 font-medium text-white transition-colors group-hover:bg-dark-900/50">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </span>
+                    </button>
+                </form>
+                <div id="form-status" class="mt-4 text-center text-sm font-medium hidden"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/5 text-center mt-12 bg-dark-900/50 backdrop-blur-md">
+        <div class="flex justify-center gap-6 mb-6">
+            <a href="https://github.com/rishishankar-03" target="_blank" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 hover:border-white hover:text-white hover:shadow-[0_0_15px_rgba(255,255,255,0.5)] hover:-translate-y-1 transition-all duration-300 text-xl bg-dark-800"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/rishishankar0306/" target="_blank" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 hover:border-[#0077b5] hover:text-[#0077b5] hover:shadow-[0_0_15px_rgba(0,119,181,0.5)] hover:-translate-y-1 transition-all duration-300 text-xl bg-dark-800"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <p class="text-sm text-zinc-500 font-light">
+            Designed & Built by <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-purple font-medium">Rishi Shankar</span> &copy; 2026
+        </p>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-dark-900 border border-white/20 text-zinc-400 flex items-center justify-center z-50 opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:border-brand-400 hover:text-brand-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] shadow-xl" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    
+    <script>
+        // Initialize AOS Animation Library
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+        });
+
+        // Initialize Typed.js for Hero Section
+        var typed = new Typed('#typed-output', {
+            strings: ['an Aspiring Data Scientist.', 'an AI/ML Enthusiast.', 'a Tech Explorer.'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: true,
+        });
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if(isMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times text-white"></i>';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars text-white"></i>';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('translate-x-full');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars text-white"></i>';
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Navbar blur and border on scroll
+        const navbar = document.getElementById('navbar');
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            // Navbar logic
+            if (window.scrollY > 10) {
+                navbar.style.background = 'rgba(9, 9, 11, 0.8)';
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+            } else {
+                navbar.style.background = 'rgba(9, 9, 11, 0.4)';
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.02)';
+            }
+            
+            // Scroll to Top button logic
+            if (window.scrollY > 400) {
+                scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            } else {
+                scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            }
+        });
+
+        // Scroll to Top Click Event
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Formspree Submission Handling
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('form-status');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = new FormData(contactForm);
+            const submitBtn = contactForm.querySelector('button[type="submit"] span:nth-child(2)');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = 'Sending... <i class="fas fa-circle-notch fa-spin ml-2"></i>';
+            contactForm.querySelector('button').disabled = true;
+            
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: data,
+                    headers: { 'Accept': 'application/json' }
+                });
+                
+                formStatus.classList.remove('hidden');
+                if (response.ok) {
+                    formStatus.textContent = 'Thanks for your message! I will get back to you soon.';
+                    formStatus.className = 'mt-4 text-center text-sm font-medium text-brand-400';
+                    contactForm.reset();
+                } else {
+                    formStatus.textContent = 'Oops! There was a problem submitting your form.';
+                    formStatus.className = 'mt-4 text-center text-sm font-medium text-brand-pink';
+                }
+            } catch (error) {
+                formStatus.classList.remove('hidden');
+                formStatus.textContent = 'Oops! There was a problem submitting your form.';
+                formStatus.className = 'mt-4 text-center text-sm font-medium text-brand-pink';
+            }
+            
+            submitBtn.innerHTML = originalText;
+            contactForm.querySelector('button').disabled = false;
+            
+            setTimeout(() => { formStatus.classList.add('hidden'); }, 5000);
+        });
+    </script>
 </body>
-
 </html>
