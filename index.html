@@ -158,6 +158,60 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
+
+        /* Certificate Lightbox Directional Slide Animations */
+        @keyframes certSlideInFromRight {
+            0% {
+                opacity: 0;
+                transform: translateX(55px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+        @keyframes certSlideInFromLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-55px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+        @keyframes certSlideOutToLeft {
+            0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-55px) scale(0.96);
+            }
+        }
+        @keyframes certSlideOutToRight {
+            0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(55px) scale(0.96);
+            }
+        }
+        .cert-slide-in-right {
+            animation: certSlideInFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .cert-slide-in-left {
+            animation: certSlideInFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .cert-slide-out-left {
+            animation: certSlideOutToLeft 0.18s ease-in forwards;
+        }
+        .cert-slide-out-right {
+            animation: certSlideOutToRight 0.18s ease-in forwards;
+        }
     </style>
 </head>
 <body class="antialiased bg-grid">
@@ -515,74 +569,252 @@
             </div>
         </section>
 
-        <!-- Certificates Section -->
-        <section id="certificates" class="py-16 md:py-28">
+        <!-- Certificates Section (Redesigned with Visual Previews & Lightbox Enlarge) -->
+        <section id="certificates" class="py-16 md:py-28 relative">
             <div class="flex items-center mb-8 md:mb-12" data-aos="fade-right">
                 <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Certifications</h2>
                 <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-4 sm:ml-6"></div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                <!-- Certs -->
-                <a href="images/6.png" target="_blank" class="dark-card hover-glow-cyan p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up">
-                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-400 group-hover:text-brand-400 transition-colors bg-dark-900">
-                        <i class="fas fa-certificate"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-400 transition">Internship Completion</h3>
-                        <p class="text-xs text-zinc-500 mt-1">Brain O Vision Solutions</p>
-                    </div>
-                </a>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 
-                <a href="images/1.jpeg" target="_blank" class="dark-card hover-glow-purple p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-purple group-hover:text-brand-purple transition-colors bg-dark-900">
-                        <i class="fas fa-award"></i>
+                <!-- Certificate 1 -->
+                <div class="cert-card dark-card hover-glow-cyan rounded-2xl overflow-hidden flex flex-col group cursor-pointer"
+                     data-aos="fade-up"
+                     data-img="images/6.png"
+                     data-fallback="https://placehold.co/800x560/18181b/22d3ee?text=Internship+Completion+Certificate"
+                     data-title="Internship Completion"
+                     data-issuer="Brain O Vision Solutions India Pvt. Ltd.">
+                    <!-- Image Preview Frame -->
+                    <div class="relative aspect-[4/3] w-full bg-dark-900/90 border-b border-white/5 overflow-hidden p-3 flex items-center justify-center">
+                        <img src="images/6.png"
+                             alt="Internship Completion Certificate"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x560/18181b/22d3ee?text=Internship+Completion+Certificate';"
+                             class="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-105">
+                        <!-- Hover Enlarge Overlay -->
+                        <div class="absolute inset-0 bg-dark-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-brand-400/15 border border-brand-400/50 text-brand-400 text-xs font-medium flex items-center gap-2 shadow-[0_0_20px_rgba(34,211,238,0.25)]">
+                                <i class="fas fa-expand-alt"></i> Click to Enlarge
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-dark-900/80 backdrop-blur-md border border-brand-400/30 text-[11px] font-medium text-brand-400">
+                            Internship
+                        </span>
                     </div>
-                    <div>
-                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-purple transition">Course Completion</h3>
-                        <p class="text-xs text-zinc-500 mt-1">Pregrad</p>
+                    <!-- Card Details -->
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="text-white font-heading font-bold text-base sm:text-lg group-hover:text-brand-400 transition-colors leading-snug">Internship Completion</h3>
+                                <a href="images/6.png" target="_blank" onclick="event.stopPropagation()" class="text-zinc-400 hover:text-brand-400 p-2 -m-2 transition-colors shrink-0" title="Open in New Window" aria-label="Open Internship Completion Certificate in new tab">
+                                    <i class="fas fa-external-link-alt text-sm"></i>
+                                </a>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 font-light">Issued by Brain O Vision Solutions India Pvt. Ltd.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500">
+                            <span class="flex items-center gap-1.5 text-brand-400/90"><i class="fas fa-certificate"></i> Verified Credential</span>
+                            <span class="group-hover:text-white transition-colors flex items-center gap-1">Preview <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
                     </div>
-                </a>
+                </div>
 
-                <a href="images/2.jpeg" target="_blank" class="dark-card hover-glow-pink p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-pink group-hover:text-brand-pink transition-colors bg-dark-900">
-                        <i class="fas fa-trophy"></i>
+                <!-- Certificate 2 -->
+                <div class="cert-card dark-card hover-glow-purple rounded-2xl overflow-hidden flex flex-col group cursor-pointer"
+                     data-aos="fade-up" data-aos-delay="100"
+                     data-img="images/1.jpeg"
+                     data-fallback="https://placehold.co/800x560/18181b/a855f7?text=Course+Completion+Certificate"
+                     data-title="Course Completion"
+                     data-issuer="Pregrad">
+                    <div class="relative aspect-[4/3] w-full bg-dark-900/90 border-b border-white/5 overflow-hidden p-3 flex items-center justify-center">
+                        <img src="images/1.jpeg"
+                             alt="Course Completion Certificate"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x560/18181b/a855f7?text=Course+Completion+Certificate';"
+                             class="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-dark-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-brand-purple/15 border border-brand-purple/50 text-brand-purple text-xs font-medium flex items-center gap-2 shadow-[0_0_20px_rgba(168,85,247,0.25)]">
+                                <i class="fas fa-expand-alt"></i> Click to Enlarge
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-dark-900/80 backdrop-blur-md border border-brand-purple/30 text-[11px] font-medium text-brand-purple">
+                            Pregrad
+                        </span>
                     </div>
-                    <div>
-                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-pink transition">Project Completion</h3>
-                        <p class="text-xs text-zinc-500 mt-1">Pregrad</p>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="text-white font-heading font-bold text-base sm:text-lg group-hover:text-brand-purple transition-colors leading-snug">Course Completion</h3>
+                                <a href="images/1.jpeg" target="_blank" onclick="event.stopPropagation()" class="text-zinc-400 hover:text-brand-purple p-2 -m-2 transition-colors shrink-0" title="Open in New Window" aria-label="Open Course Completion Certificate in new tab">
+                                    <i class="fas fa-external-link-alt text-sm"></i>
+                                </a>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 font-light">Issued by Pregrad</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500">
+                            <span class="flex items-center gap-1.5 text-brand-purple/90"><i class="fas fa-award"></i> AI/ML Training</span>
+                            <span class="group-hover:text-white transition-colors flex items-center gap-1">Preview <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
                     </div>
-                </a>
+                </div>
 
-                <a href="images/3.jpg" target="_blank" class="dark-card hover-glow-cyan p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-400 group-hover:text-brand-400 transition-colors bg-dark-900">
-                        <i class="fab fa-python"></i>
+                <!-- Certificate 3 -->
+                <div class="cert-card dark-card hover-glow-pink rounded-2xl overflow-hidden flex flex-col group cursor-pointer"
+                     data-aos="fade-up" data-aos-delay="200"
+                     data-img="images/2.jpeg"
+                     data-fallback="https://placehold.co/800x560/18181b/ec4899?text=Project+Completion+Certificate"
+                     data-title="Project Completion"
+                     data-issuer="Pregrad">
+                    <div class="relative aspect-[4/3] w-full bg-dark-900/90 border-b border-white/5 overflow-hidden p-3 flex items-center justify-center">
+                        <img src="images/2.jpeg"
+                             alt="Project Completion Certificate"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x560/18181b/ec4899?text=Project+Completion+Certificate';"
+                             class="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-dark-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-brand-pink/15 border border-brand-pink/50 text-brand-pink text-xs font-medium flex items-center gap-2 shadow-[0_0_20px_rgba(236,72,153,0.25)]">
+                                <i class="fas fa-expand-alt"></i> Click to Enlarge
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-dark-900/80 backdrop-blur-md border border-brand-pink/30 text-[11px] font-medium text-brand-pink">
+                            Pregrad
+                        </span>
                     </div>
-                    <div>
-                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-400 transition">Joy of Computing (Python)</h3>
-                        <p class="text-xs text-zinc-500 mt-1">NPTEL</p>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="text-white font-heading font-bold text-base sm:text-lg group-hover:text-brand-pink transition-colors leading-snug">Project Completion</h3>
+                                <a href="images/2.jpeg" target="_blank" onclick="event.stopPropagation()" class="text-zinc-400 hover:text-brand-pink p-2 -m-2 transition-colors shrink-0" title="Open in New Window" aria-label="Open Project Completion Certificate in new tab">
+                                    <i class="fas fa-external-link-alt text-sm"></i>
+                                </a>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 font-light">Issued by Pregrad</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500">
+                            <span class="flex items-center gap-1.5 text-brand-pink/90"><i class="fas fa-trophy"></i> Capstone Project</span>
+                            <span class="group-hover:text-white transition-colors flex items-center gap-1">Preview <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
                     </div>
-                </a>
+                </div>
 
-                <a href="images/4.jpg" target="_blank" class="dark-card hover-glow-purple p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-purple group-hover:text-brand-purple transition-colors bg-dark-900">
-                        <i class="fas fa-cloud"></i>
+                <!-- Certificate 4 -->
+                <div class="cert-card dark-card hover-glow-cyan rounded-2xl overflow-hidden flex flex-col group cursor-pointer"
+                     data-aos="fade-up" data-aos-delay="100"
+                     data-img="images/3.jpg"
+                     data-fallback="https://placehold.co/800x560/18181b/22d3ee?text=NPTEL+Python+Certificate"
+                     data-title="NPTEL: The Joy of Computing using Python"
+                     data-issuer="NPTEL">
+                    <div class="relative aspect-[4/3] w-full bg-dark-900/90 border-b border-white/5 overflow-hidden p-3 flex items-center justify-center">
+                        <img src="images/3.jpg"
+                             alt="NPTEL Python Programming Certificate"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x560/18181b/22d3ee?text=NPTEL+Python+Certificate';"
+                             class="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-dark-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-brand-400/15 border border-brand-400/50 text-brand-400 text-xs font-medium flex items-center gap-2 shadow-[0_0_20px_rgba(34,211,238,0.25)]">
+                                <i class="fas fa-expand-alt"></i> Click to Enlarge
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-dark-900/80 backdrop-blur-md border border-brand-400/30 text-[11px] font-medium text-brand-400">
+                            NPTEL
+                        </span>
                     </div>
-                    <div>
-                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-purple transition">Cloud Computing</h3>
-                        <p class="text-xs text-zinc-500 mt-1">NPTEL</p>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="text-white font-heading font-bold text-base sm:text-lg group-hover:text-brand-400 transition-colors leading-snug">Joy of Computing (Python)</h3>
+                                <a href="images/3.jpg" target="_blank" onclick="event.stopPropagation()" class="text-zinc-400 hover:text-brand-400 p-2 -m-2 transition-colors shrink-0" title="Open in New Window" aria-label="Open NPTEL Python Certificate in new tab">
+                                    <i class="fas fa-external-link-alt text-sm"></i>
+                                </a>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 font-light">Issued by NPTEL</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500">
+                            <span class="flex items-center gap-1.5 text-brand-400/90"><i class="fab fa-python"></i> Programming</span>
+                            <span class="group-hover:text-white transition-colors flex items-center gap-1">Preview <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
                     </div>
-                </a>
+                </div>
 
-                <a href="images/5.jpg" target="_blank" class="dark-card hover-glow-pink p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up" data-aos-delay="300">
-                    <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-pink group-hover:text-brand-pink transition-colors bg-dark-900">
-                        <i class="fas fa-network-wired"></i>
+                <!-- Certificate 5 -->
+                <div class="cert-card dark-card hover-glow-purple rounded-2xl overflow-hidden flex flex-col group cursor-pointer"
+                     data-aos="fade-up" data-aos-delay="200"
+                     data-img="images/4.jpg"
+                     data-fallback="https://placehold.co/800x560/18181b/a855f7?text=NPTEL+Cloud+Computing+Certificate"
+                     data-title="NPTEL: Cloud Computing"
+                     data-issuer="NPTEL">
+                    <div class="relative aspect-[4/3] w-full bg-dark-900/90 border-b border-white/5 overflow-hidden p-3 flex items-center justify-center">
+                        <img src="images/4.jpg"
+                             alt="NPTEL Cloud Computing Certificate"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x560/18181b/a855f7?text=NPTEL+Cloud+Computing+Certificate';"
+                             class="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-dark-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-brand-purple/15 border border-brand-purple/50 text-brand-purple text-xs font-medium flex items-center gap-2 shadow-[0_0_20px_rgba(168,85,247,0.25)]">
+                                <i class="fas fa-expand-alt"></i> Click to Enlarge
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-dark-900/80 backdrop-blur-md border border-brand-purple/30 text-[11px] font-medium text-brand-purple">
+                            NPTEL
+                        </span>
                     </div>
-                    <div>
-                        <h3 class="text-white font-heading font-bold text-sm group-hover:text-brand-pink transition">Internet of Things (IoT)</h3>
-                        <p class="text-xs text-zinc-500 mt-1">NPTEL</p>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="text-white font-heading font-bold text-base sm:text-lg group-hover:text-brand-purple transition-colors leading-snug">Cloud Computing</h3>
+                                <a href="images/4.jpg" target="_blank" onclick="event.stopPropagation()" class="text-zinc-400 hover:text-brand-purple p-2 -m-2 transition-colors shrink-0" title="Open in New Window" aria-label="Open NPTEL Cloud Computing Certificate in new tab">
+                                    <i class="fas fa-external-link-alt text-sm"></i>
+                                </a>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 font-light">Issued by NPTEL</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500">
+                            <span class="flex items-center gap-1.5 text-brand-purple/90"><i class="fas fa-cloud"></i> Cloud Tech</span>
+                            <span class="group-hover:text-white transition-colors flex items-center gap-1">Preview <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
                     </div>
-                </a>
+                </div>
+
+                <!-- Certificate 6 -->
+                <div class="cert-card dark-card hover-glow-pink rounded-2xl overflow-hidden flex flex-col group cursor-pointer"
+                     data-aos="fade-up" data-aos-delay="300"
+                     data-img="images/5.jpg"
+                     data-fallback="https://placehold.co/800x560/18181b/ec4899?text=NPTEL+IoT+Certificate"
+                     data-title="NPTEL: Internet of Things (IoT)"
+                     data-issuer="NPTEL">
+                    <div class="relative aspect-[4/3] w-full bg-dark-900/90 border-b border-white/5 overflow-hidden p-3 flex items-center justify-center">
+                        <img src="images/5.jpg"
+                             alt="NPTEL Internet of Things (IoT) Certificate"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x560/18181b/ec4899?text=NPTEL+IoT+Certificate';"
+                             class="w-full h-full object-contain rounded-lg transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-dark-900/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                            <span class="px-4 py-2 rounded-full bg-brand-pink/15 border border-brand-pink/50 text-brand-pink text-xs font-medium flex items-center gap-2 shadow-[0_0_20px_rgba(236,72,153,0.25)]">
+                                <i class="fas fa-expand-alt"></i> Click to Enlarge
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-dark-900/80 backdrop-blur-md border border-brand-pink/30 text-[11px] font-medium text-brand-pink">
+                            NPTEL
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="text-white font-heading font-bold text-base sm:text-lg group-hover:text-brand-pink transition-colors leading-snug">Internet of Things (IoT)</h3>
+                                <a href="images/5.jpg" target="_blank" onclick="event.stopPropagation()" class="text-zinc-400 hover:text-brand-pink p-2 -m-2 transition-colors shrink-0" title="Open in New Window" aria-label="Open NPTEL IoT Certificate in new tab">
+                                    <i class="fas fa-external-link-alt text-sm"></i>
+                                </a>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 font-light">Issued by NPTEL</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-zinc-500">
+                            <span class="flex items-center gap-1.5 text-brand-pink/90"><i class="fas fa-network-wired"></i> Embedded & IoT</span>
+                            <span class="group-hover:text-white transition-colors flex items-center gap-1">Preview <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -647,6 +879,41 @@
     <button id="scrollToTopBtn" class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-dark-900 border border-white/20 text-zinc-400 flex items-center justify-center z-50 opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:border-brand-400 hover:text-brand-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] shadow-xl" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </button>
+
+    <!-- Certificate Enlarged Lightbox Modal -->
+    <div id="certModal" class="fixed inset-0 z-[100] bg-dark-900/90 backdrop-blur-xl hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+        <div id="certModalDialog" class="relative w-full max-w-4xl bg-dark-800/95 border border-white/10 rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.75)] transform scale-95 transition-transform duration-300">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10 bg-dark-900/60">
+                <div class="min-w-0">
+                    <h3 id="certModalTitle" class="text-white font-heading font-bold text-base sm:text-lg truncate">Certificate</h3>
+                    <p id="certModalIssuer" class="text-xs sm:text-sm text-zinc-400 truncate"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="certModalExternal" href="#" target="_blank" class="px-3.5 py-2 rounded-lg bg-brand-400/10 border border-brand-400/30 text-brand-400 hover:bg-brand-400 hover:text-dark-900 text-xs sm:text-sm font-medium transition-all flex items-center gap-2" title="Open full image in a new tab">
+                        <span class="hidden sm:inline">Open in New Tab</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <button id="certModalClose" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 text-zinc-300 hover:text-white hover:border-white/30 flex items-center justify-center transition-colors" aria-label="Close preview">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body with Enlarged Image & Gallery Navigation -->
+            <div id="certModalBody" class="relative bg-dark-900/90 p-4 sm:p-6 flex items-center justify-center min-h-[260px] sm:min-h-[420px] overflow-hidden">
+                <button id="certPrevBtn" class="absolute left-2 sm:left-4 z-10 w-10 h-10 rounded-full bg-dark-800/90 border border-white/15 text-zinc-300 hover:text-brand-400 hover:border-brand-400 flex items-center justify-center transition-all shadow-lg active:scale-95" aria-label="Previous certificate">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <img id="certModalImg" src="" alt="Certificate Preview" class="max-h-[70vh] max-w-full w-auto mx-auto rounded-xl object-contain border border-white/10 shadow-2xl will-change-transform">
+                
+                <button id="certNextBtn" class="absolute right-2 sm:right-4 z-10 w-10 h-10 rounded-full bg-dark-800/90 border border-white/15 text-zinc-300 hover:text-brand-400 hover:border-brand-400 flex items-center justify-center transition-all shadow-lg active:scale-95" aria-label="Next certificate">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -768,6 +1035,154 @@
             contactForm.querySelector('button').disabled = false;
             
             setTimeout(() => { formStatus.classList.add('hidden'); }, 5000);
+        });
+
+        // Certificate Enlarged Lightbox Modal Logic
+        const certCards = Array.from(document.querySelectorAll('.cert-card'));
+        const certModal = document.getElementById('certModal');
+        const certModalDialog = document.getElementById('certModalDialog');
+        const certModalBody = document.getElementById('certModalBody');
+        const certModalImg = document.getElementById('certModalImg');
+        const certModalTitle = document.getElementById('certModalTitle');
+        const certModalIssuer = document.getElementById('certModalIssuer');
+        const certModalExternal = document.getElementById('certModalExternal');
+        const certModalClose = document.getElementById('certModalClose');
+        const certPrevBtn = document.getElementById('certPrevBtn');
+        const certNextBtn = document.getElementById('certNextBtn');
+        let currentCertIndex = 0;
+        let certSwitchTimeout = null;
+
+        function clearCertAnimClasses() {
+            certModalImg.classList.remove(
+                'cert-slide-in-right',
+                'cert-slide-in-left',
+                'cert-slide-out-left',
+                'cert-slide-out-right'
+            );
+        }
+
+        function populateCertModal(index) {
+            const card = certCards[index];
+            if (!card) return;
+            const imgSrc = card.getAttribute('data-img');
+            const fallbackSrc = card.getAttribute('data-fallback');
+            const title = card.getAttribute('data-title');
+            const issuer = card.getAttribute('data-issuer');
+
+            certModalImg.onerror = () => {
+                certModalImg.onerror = null;
+                certModalImg.src = fallbackSrc;
+            };
+            certModalImg.src = imgSrc;
+            certModalImg.alt = title;
+            certModalTitle.textContent = title;
+            certModalIssuer.textContent = `Issued by ${issuer}`;
+            certModalExternal.href = imgSrc;
+        }
+
+        // Smooth directional slide transition when switching certificates
+        function switchCert(direction) {
+            if (certSwitchTimeout) {
+                clearTimeout(certSwitchTimeout);
+                certSwitchTimeout = null;
+            }
+
+            const outClass = direction === 'next' ? 'cert-slide-out-left' : 'cert-slide-out-right';
+            const inClass = direction === 'next' ? 'cert-slide-in-right' : 'cert-slide-in-left';
+
+            currentCertIndex = direction === 'next'
+                ? (currentCertIndex + 1) % certCards.length
+                : (currentCertIndex - 1 + certCards.length) % certCards.length;
+
+            clearCertAnimClasses();
+            void certModalImg.offsetWidth; // Force reflow so animation replays cleanly
+            certModalImg.classList.add(outClass);
+
+            certSwitchTimeout = setTimeout(() => {
+                populateCertModal(currentCertIndex);
+                clearCertAnimClasses();
+                void certModalImg.offsetWidth; // Force reflow for enter animation
+                certModalImg.classList.add(inClass);
+                certSwitchTimeout = null;
+            }, 170);
+        }
+
+        function openCertModal(index) {
+            currentCertIndex = index;
+            clearCertAnimClasses();
+            populateCertModal(currentCertIndex);
+            certModal.classList.remove('hidden');
+            certModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
+                certModal.classList.remove('opacity-0');
+                certModalDialog.classList.remove('scale-95');
+                certModalDialog.classList.add('scale-100');
+            });
+        }
+
+        function closeCertModal() {
+            if (certSwitchTimeout) {
+                clearTimeout(certSwitchTimeout);
+                certSwitchTimeout = null;
+            }
+            certModal.classList.add('opacity-0');
+            certModalDialog.classList.remove('scale-100');
+            certModalDialog.classList.add('scale-95');
+            setTimeout(() => {
+                certModal.classList.add('hidden');
+                certModal.classList.remove('flex');
+                clearCertAnimClasses();
+                if (!isMenuOpen) document.body.style.overflow = 'auto';
+            }, 250);
+        }
+
+        certCards.forEach((card, index) => {
+            card.addEventListener('click', () => openCertModal(index));
+        });
+
+        certModalClose.addEventListener('click', closeCertModal);
+
+        // Close modal when clicking outside dialog
+        certModal.addEventListener('click', (e) => {
+            if (e.target === certModal) closeCertModal();
+        });
+
+        // Gallery navigation (Prev / Next with slide animation)
+        certPrevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            switchCert('prev');
+        });
+
+        certNextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            switchCert('next');
+        });
+
+        // Touch swipe support for mobile users
+        let touchStartX = 0;
+        certModalBody.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        certModalBody.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diffX = touchEndX - touchStartX;
+            if (Math.abs(diffX) > 45) {
+                if (diffX < 0) {
+                    switchCert('next');
+                } else {
+                    switchCert('prev');
+                }
+            }
+        }, { passive: true });
+
+        // Keyboard shortcuts for Lightbox (Escape, Left, Right)
+        document.addEventListener('keydown', (e) => {
+            if (certModal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeCertModal();
+            if (e.key === 'ArrowLeft') switchCert('prev');
+            if (e.key === 'ArrowRight') switchCert('next');
         });
     </script>
 </body>
