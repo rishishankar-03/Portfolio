@@ -63,10 +63,11 @@
     </script>
     
     <style>
-        body { 
+        html, body { 
             background-color: #09090b; 
             color: #a1a1aa; 
             overflow-x: hidden;
+            max-width: 100%;
         }
         
         /* Custom Scrollbar for Dark Theme */
@@ -95,11 +96,13 @@
                         opacity 0.8s ease !important;
             position: relative;
         }
-        .dark-card:hover {
-            transform: translateY(-10px) scale(1.02) !important; /* Added !important to override AOS animation block */
-            background: rgba(24, 24, 27, 0.9);
-            z-index: 10; /* Ensures the popped card stays above others */
-            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5); /* Thoda extra dark shadow uthne ke time */
+        @media (hover: hover) {
+            .dark-card:hover {
+                transform: translateY(-10px) scale(1.02) !important; /* Added !important to override AOS animation block */
+                background: rgba(24, 24, 27, 0.9);
+                z-index: 10; /* Ensures the popped card stays above others */
+                box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5); /* Thoda extra dark shadow uthne ke time */
+            }
         }
         
         /* Custom Hover Glows for different categories */
@@ -161,9 +164,9 @@
 
     <!-- Navigation -->
     <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300" id="navbar">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="container mx-auto px-5 sm:px-6 py-4 flex justify-between items-center">
             <!-- Logo -->
-            <a href="#" class="font-heading text-2xl font-bold tracking-tight text-white z-50 flex items-center">
+            <a href="#" class="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white z-50 flex items-center">
                 <span class="text-brand-400">&lt;</span>Rishi<span class="text-brand-400">/&gt;</span>
             </a>
 
@@ -186,63 +189,65 @@
             </nav>
 
             <!-- Mobile Menu Button -->
-            <button class="md:hidden text-white text-2xl z-50 focus:outline-none" id="mobile-menu-btn">
+            <button class="md:hidden text-white text-2xl z-50 p-2 -mr-2 focus:outline-none" id="mobile-menu-btn" aria-label="Toggle Menu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
-
-        <!-- Mobile Menu Overlay -->
-        <div class="fixed inset-0 bg-dark-900 z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center h-screen border-l border-white/10" id="mobile-menu">
-            <ol class="flex flex-col space-y-6 text-xl text-center font-heading font-medium">
-                <li><a href="#about" class="mobile-link text-zinc-400 hover:text-white transition">About</a></li>
-                <li><a href="#experience" class="mobile-link text-zinc-400 hover:text-white transition">Experience</a></li>
-                <li><a href="#skills" class="mobile-link text-zinc-400 hover:text-white transition">Skills</a></li>
-                <li><a href="#projects" class="mobile-link text-zinc-400 hover:text-white transition">Projects</a></li>
-                <li><a href="#certificates" class="mobile-link text-zinc-400 hover:text-white transition">Certificates</a></li>
-                <li><a href="#contact" class="mobile-link text-zinc-400 hover:text-white transition">Contact</a></li>
-                <li>
-                    <a href="resume.pdf" download class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mt-4">
-                        <span class="absolute inset-0 bg-gradient-to-r from-brand-400 to-brand-purple"></span>
-                        <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-dark-900 px-8 font-medium text-white">
-                            Download Resume
-                        </span>
-                    </a>
-                </li>
-            </ol>
-        </div>
     </header>
 
+    <!-- Mobile Menu Overlay (Moved outside header so backdrop-filter doesn't break fixed fullscreen positioning) -->
+    <div class="fixed inset-0 bg-dark-900/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center h-[100dvh] border-l border-white/10 md:hidden" id="mobile-menu">
+        <ol class="flex flex-col space-y-6 text-xl text-center font-heading font-medium">
+            <li><a href="#about" class="mobile-link text-zinc-300 hover:text-white transition py-1 block">About</a></li>
+            <li><a href="#experience" class="mobile-link text-zinc-300 hover:text-white transition py-1 block">Experience</a></li>
+            <li><a href="#skills" class="mobile-link text-zinc-300 hover:text-white transition py-1 block">Skills</a></li>
+            <li><a href="#projects" class="mobile-link text-zinc-300 hover:text-white transition py-1 block">Projects</a></li>
+            <li><a href="#certificates" class="mobile-link text-zinc-300 hover:text-white transition py-1 block">Certificates</a></li>
+            <li><a href="#contact" class="mobile-link text-zinc-300 hover:text-white transition py-1 block">Contact</a></li>
+            <li>
+                <a href="resume.pdf" download class="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] mt-4">
+                    <span class="absolute inset-0 bg-gradient-to-r from-brand-400 to-brand-purple"></span>
+                    <span class="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-dark-900 px-8 font-medium text-white">
+                        Download Resume
+                    </span>
+                </a>
+            </li>
+        </ol>
+    </div>
+
     <!-- Main Content -->
-    <main class="container mx-auto px-6 md:px-12 lg:px-24">
+    <main class="container mx-auto px-5 sm:px-6 md:px-12 lg:px-24 overflow-x-clip">
         
         <!-- Hero Section -->
-        <section id="home" class="min-h-screen flex flex-col justify-center pt-20 relative">
+        <section id="home" class="min-h-[100dvh] flex flex-col justify-center pt-24 pb-12 sm:pt-20 sm:pb-0 relative">
             <!-- Glowing Orbs (Aurora Effect) -->
-            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-purple/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob z-0"></div>
-            <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-brand-400/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000 z-0"></div>
-            <div class="absolute -bottom-10 left-1/2 w-96 h-96 bg-brand-pink/10 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000 z-0"></div>
+            <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+                <div class="absolute top-1/4 left-0 sm:left-1/4 w-64 h-64 md:w-96 md:h-96 bg-brand-purple/20 rounded-full mix-blend-screen filter blur-[80px] md:blur-[100px] animate-blob"></div>
+                <div class="absolute top-1/3 right-0 sm:right-1/4 w-64 h-64 md:w-96 md:h-96 bg-brand-400/20 rounded-full mix-blend-screen filter blur-[80px] md:blur-[100px] animate-blob animation-delay-2000"></div>
+                <div class="absolute -bottom-10 left-1/4 sm:left-1/2 w-64 h-64 md:w-96 md:h-96 bg-brand-pink/10 rounded-full mix-blend-screen filter blur-[80px] md:blur-[100px] animate-blob animation-delay-4000"></div>
+            </div>
 
-            <div class="z-10 mt-10 max-w-4xl relative">
-                <div class="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6" data-aos="fade-up" data-aos-delay="100">
-                    <p class="text-zinc-300 font-medium tracking-wide text-sm flex items-center">
+            <div class="z-10 mt-6 sm:mt-10 max-w-4xl relative">
+                <div class="inline-block px-3.5 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-5 sm:mb-6" data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-zinc-300 font-medium tracking-wide text-xs sm:text-sm flex items-center">
                         <span class="w-2 h-2 rounded-full bg-brand-400 mr-2 animate-pulse"></span> Welcome to my portfolio
                     </p>
                 </div>
                 
-                <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-4 tracking-tight leading-tight" data-aos="fade-up" data-aos-delay="200">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-4 tracking-tight leading-tight" data-aos="fade-up" data-aos-delay="200">
                     Hi, I'm <br/><span class="text-gradient">Rishi Shankar.</span>
                 </h1>
-                <h2 class="text-2xl md:text-4xl font-heading font-medium text-zinc-400 mb-8" data-aos="fade-up" data-aos-delay="300">
+                <h2 class="text-xl sm:text-2xl md:text-4xl font-heading font-medium text-zinc-400 mb-6 sm:mb-8 min-h-[3.5rem] sm:min-h-0" data-aos="fade-up" data-aos-delay="300">
                     I am <span id="typed-output" class="text-white"></span>
                 </h2>
-                <p class="max-w-2xl text-lg text-zinc-400 mb-10 leading-relaxed font-light" data-aos="fade-up" data-aos-delay="400">
+                <p class="max-w-2xl text-base sm:text-lg text-zinc-400 mb-8 sm:mb-10 leading-relaxed font-light" data-aos="fade-up" data-aos-delay="400">
                     An Electronics and Communication Engineering graduate bridging the gap between traditional hardware and cutting-edge Artificial Intelligence. Building data-driven solutions for tomorrow.
                 </p>
-                <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="500">
-                    <a href="#contact" class="px-8 py-4 bg-white text-dark-900 font-semibold rounded-lg hover:bg-zinc-200 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_10px_30px_rgba(255,255,255,0.5)] hover:-translate-y-2 hover:scale-105 text-center">
+                <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4" data-aos="fade-up" data-aos-delay="500">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-white text-dark-900 font-semibold rounded-lg hover:bg-zinc-200 transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_10px_30px_rgba(255,255,255,0.5)] hover:-translate-y-2 hover:scale-105 text-center">
                         Get In Touch
                     </a>
-                    <a href="#projects" class="px-8 py-4 bg-dark-800 border border-white/10 text-white font-medium rounded-lg hover:border-brand-400 hover:text-brand-400 transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(34,211,238,0.4)] hover:-translate-y-2 hover:scale-105 text-center">
+                    <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 sm:py-4 bg-dark-800 border border-white/10 text-white font-medium rounded-lg hover:border-brand-400 hover:text-brand-400 transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(34,211,238,0.4)] hover:-translate-y-2 hover:scale-105 text-center">
                         View Projects
                     </a>
                 </div>
@@ -250,14 +255,14 @@
         </section>
 
         <!-- About Section -->
-        <section id="about" class="py-24 md:py-32 relative">
-            <div class="flex items-center mb-12" data-aos="fade-right">
-                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">About Me</h2>
-                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-6"></div>
+        <section id="about" class="py-16 md:py-28 relative">
+            <div class="flex items-center mb-8 md:mb-12" data-aos="fade-right">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">About Me</h2>
+                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-4 sm:ml-6"></div>
             </div>
             
-            <div class="grid md:grid-cols-5 gap-12 items-center">
-                <div class="md:col-span-3 space-y-6 text-lg text-zinc-400 leading-relaxed font-light" data-aos="fade-up">
+            <div class="grid md:grid-cols-5 gap-10 md:gap-12 items-center">
+                <div class="md:col-span-3 space-y-5 sm:space-y-6 text-base sm:text-lg text-zinc-400 leading-relaxed font-light" data-aos="fade-up">
                     <p>
                         Hello! My name is Rishi and I hold an Engineering degree in Electronics and Communication Engineering from <strong class="text-white font-medium">NIT Patna</strong>. 
                     </p>
@@ -269,9 +274,9 @@
                     </p>
                 </div>
                 
-                <div class="md:col-span-2 relative group" data-aos="zoom-in" data-aos-delay="200">
+                <div class="md:col-span-2 relative group mt-4 md:mt-0" data-aos="zoom-in" data-aos-delay="200">
                     <div class="absolute inset-0 bg-gradient-to-tr from-brand-400 to-brand-purple rounded-2xl blur-xl opacity-30 animate-pulse-slow"></div>
-                    <div class="relative aspect-square w-full max-w-[280px] md:max-w-[340px] mx-auto rounded-2xl transition-all duration-500 transform z-10 animate-float border border-white/10 overflow-hidden bg-dark-800 shadow-[0_0_30px_rgba(34,211,238,0.1)] group-hover:shadow-[0_0_40px_rgba(34,211,238,0.25)] group-hover:-translate-y-2 group-hover:scale-[1.02]">
+                    <div class="relative aspect-square w-full max-w-[260px] sm:max-w-[280px] md:max-w-[340px] mx-auto rounded-2xl transition-all duration-500 transform z-10 animate-float border border-white/10 overflow-hidden bg-dark-800 shadow-[0_0_30px_rgba(34,211,238,0.1)] group-hover:shadow-[0_0_40px_rgba(34,211,238,0.25)] group-hover:-translate-y-2 group-hover:scale-[1.02]">
                         <img src="images/profile.jpg" alt="Rishi Shankar" class="w-full h-full object-cover relative z-10 opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent z-20 pointer-events-none"></div>
                     </div>
@@ -280,20 +285,20 @@
         </section>
 
         <!-- Experience Section -->
-        <section id="experience" class="py-24 md:py-32">
-            <div class="flex items-center mb-12" data-aos="fade-right">
-                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Experience</h2>
-                <div class="h-px bg-gradient-to-r from-brand-purple/50 to-transparent w-full ml-6"></div>
+        <section id="experience" class="py-16 md:py-28">
+            <div class="flex items-center mb-8 md:mb-12" data-aos="fade-right">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Experience</h2>
+                <div class="h-px bg-gradient-to-r from-brand-purple/50 to-transparent w-full ml-4 sm:ml-6"></div>
             </div>
 
             <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
                 
                 <!-- Experience 1 -->
-                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-up">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-brand-400 bg-dark-900 text-brand-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_10px_rgba(34,211,238,0.3)] z-10">
+                <div class="relative flex items-start md:items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active" data-aos="fade-up">
+                    <div class="flex items-center justify-center w-10 h-10 mt-1 md:mt-0 rounded-full border border-brand-400 bg-dark-900 text-brand-400 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_10px_rgba(34,211,238,0.3)] z-10">
                         <i class="fas fa-briefcase text-sm"></i>
                     </div>
-                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] dark-card hover-glow-cyan p-6 md:p-8 rounded-2xl ml-4 md:ml-0">
+                    <div class="flex-1 md:flex-none md:w-[calc(50%-2.5rem)] dark-card hover-glow-cyan p-5 sm:p-6 md:p-8 rounded-2xl ml-4 md:ml-0">
                         <div class="flex flex-col mb-4">
                             <span class="text-brand-400 text-sm font-medium mb-1">Jan 2025 - June 2025 • Hyderabad</span>
                             <h3 class="text-xl font-heading font-bold text-white">Data Science Intern</h3>
@@ -308,11 +313,11 @@
                 </div>
 
                 <!-- Experience 2 -->
-                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-dark-900 text-zinc-500 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 group-hover:border-brand-purple group-hover:text-brand-purple transition-colors">
+                <div class="relative flex items-start md:items-center justify-between md:justify-normal md:odd:flex-row-reverse group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-center w-10 h-10 mt-1 md:mt-0 rounded-full border border-white/20 bg-dark-900 text-zinc-500 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 group-hover:border-brand-purple group-hover:text-brand-purple transition-colors">
                         <i class="fas fa-laptop text-sm"></i>
                     </div>
-                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] dark-card hover-glow-purple p-6 md:p-8 rounded-2xl ml-4 md:ml-0">
+                    <div class="flex-1 md:flex-none md:w-[calc(50%-2.5rem)] dark-card hover-glow-purple p-5 sm:p-6 md:p-8 rounded-2xl ml-4 md:ml-0">
                         <div class="flex flex-col mb-4">
                             <span class="text-brand-purple text-sm font-medium mb-1">Jun 2023 - Sept 2023 • Remote</span>
                             <h3 class="text-xl font-heading font-bold text-white">Summer Intern</h3>
@@ -330,83 +335,83 @@
         </section>
 
         <!-- Skills Section -->
-        <section id="skills" class="py-24 md:py-32">
-            <div class="flex items-center mb-12" data-aos="fade-right">
-                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Skills & Expertise</h2>
-                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-6"></div>
+        <section id="skills" class="py-16 md:py-28">
+            <div class="flex items-center mb-8 md:mb-12" data-aos="fade-right">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Skills & Expertise</h2>
+                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-4 sm:ml-6"></div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 
                 <!-- Category 1 -->
-                <div class="dark-card hover-glow-cyan p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-400 group-hover:scale-110 group-hover:border-brand-400/50 transition-all">
-                            <i class="fas fa-code text-xl"></i>
+                <div class="dark-card hover-glow-cyan p-5 sm:p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-5 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-400 group-hover:scale-110 group-hover:border-brand-400/50 transition-all">
+                            <i class="fas fa-code text-lg sm:text-xl"></i>
                         </div>
-                        <h3 class="font-heading font-bold text-xl text-white">Languages</h3>
+                        <h3 class="font-heading font-bold text-lg sm:text-xl text-white">Languages</h3>
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">Python</span>
-                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">C++</span>
-                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">C</span>
-                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">Java</span>
-                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">HTML</span>
-                        <span class="px-4 py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">CSS</span>
+                    <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-xs sm:text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">Python</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-xs sm:text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">C++</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-xs sm:text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">C</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-xs sm:text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">Java</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-xs sm:text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">HTML</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-400/10 border border-brand-400/20 text-brand-400 rounded-lg text-xs sm:text-sm hover:bg-brand-400 hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(34,211,238,0.4)]">CSS</span>
                     </div>
                 </div>
 
                 <!-- Category 2 -->
-                <div class="dark-card hover-glow-purple p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-purple group-hover:scale-110 group-hover:border-brand-purple/50 transition-all">
-                            <i class="fas fa-layer-group text-xl"></i>
+                <div class="dark-card hover-glow-purple p-5 sm:p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-5 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-purple group-hover:scale-110 group-hover:border-brand-purple/50 transition-all">
+                            <i class="fas fa-layer-group text-lg sm:text-xl"></i>
                         </div>
-                        <h3 class="font-heading font-bold text-xl text-white">Frameworks</h3>
+                        <h3 class="font-heading font-bold text-lg sm:text-xl text-white">Frameworks</h3>
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">TensorFlow</span>
-                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Scikit-Learn</span>
-                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">OpenCV</span>
-                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Pandas</span>
-                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Numpy</span>
-                        <span class="px-4 py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Mlib</span>
+                    <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-xs sm:text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">TensorFlow</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-xs sm:text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Scikit-Learn</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-xs sm:text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">OpenCV</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-xs sm:text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Pandas</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-xs sm:text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Numpy</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-purple/10 border border-brand-purple/20 text-brand-purple rounded-lg text-xs sm:text-sm hover:bg-brand-purple hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(168,85,247,0.4)]">Mlib</span>
                     </div>
                 </div>
 
                 <!-- Category 3 -->
-                <div class="dark-card hover-glow-pink p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="300">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-pink group-hover:scale-110 group-hover:border-brand-pink/50 transition-all">
-                            <i class="fas fa-terminal text-xl"></i>
+                <div class="dark-card hover-glow-pink p-5 sm:p-6 rounded-2xl group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-5 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-brand-pink group-hover:scale-110 group-hover:border-brand-pink/50 transition-all">
+                            <i class="fas fa-terminal text-lg sm:text-xl"></i>
                         </div>
-                        <h3 class="font-heading font-bold text-xl text-white">Tools & Cloud</h3>
+                        <h3 class="font-heading font-bold text-lg sm:text-xl text-white">Tools & Cloud</h3>
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">VS Code</span>
-                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">Git/GitHub</span>
-                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">Colab</span>
-                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">MySQL</span>
-                        <span class="px-4 py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">AWS</span>
+                    <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-xs sm:text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">VS Code</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-xs sm:text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">Git/GitHub</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-xs sm:text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">Colab</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-xs sm:text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">MySQL</span>
+                        <span class="px-3.5 py-1.5 sm:px-4 sm:py-2 bg-brand-pink/10 border border-brand-pink/20 text-brand-pink rounded-lg text-xs sm:text-sm hover:bg-brand-pink hover:text-white transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(236,72,153,0.4)]">AWS</span>
                     </div>
                 </div>
                 
                 <!-- Category 4 (Full Width) -->
-                <div class="dark-card hover-glow-white p-6 rounded-2xl md:col-span-2 lg:col-span-3 group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="flex items-center mb-6">
-                        <div class="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-white group-hover:scale-110 group-hover:border-white/50 transition-all">
-                            <i class="fas fa-graduation-cap text-xl"></i>
+                <div class="dark-card hover-glow-white p-5 sm:p-6 rounded-2xl md:col-span-2 lg:col-span-3 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-5 sm:mb-6">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mr-4 text-white group-hover:scale-110 group-hover:border-white/50 transition-all">
+                            <i class="fas fa-graduation-cap text-lg sm:text-xl"></i>
                         </div>
-                        <h3 class="font-heading font-bold text-xl text-white">Core Coursework</h3>
+                        <h3 class="font-heading font-bold text-lg sm:text-xl text-white">Core Coursework</h3>
                     </div>
-                    <div class="flex flex-wrap gap-3">
-                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Data Structures & Algorithms</span>
-                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Object Oriented Programming</span>
-                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">DBMS</span>
-                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Operating Systems</span>
-                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Computer Networks</span>
-                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Machine Learning</span>
-                        <span class="px-5 py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Digital Electronics</span>
+                    <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                        <span class="px-4 py-2 sm:px-5 sm:py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-xs sm:text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Data Structures & Algorithms</span>
+                        <span class="px-4 py-2 sm:px-5 sm:py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-xs sm:text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Object Oriented Programming</span>
+                        <span class="px-4 py-2 sm:px-5 sm:py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-xs sm:text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">DBMS</span>
+                        <span class="px-4 py-2 sm:px-5 sm:py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-xs sm:text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Operating Systems</span>
+                        <span class="px-4 py-2 sm:px-5 sm:py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-xs sm:text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Computer Networks</span>
+                        <span class="px-4 py-2 sm:px-5 sm:py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-xs sm:text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Machine Learning</span>
+                        <span class="px-4 py-2 sm:px-5 sm:py-2.5 bg-white/5 border border-white/10 text-zinc-200 rounded-full text-xs sm:text-sm hover:bg-white hover:text-dark-900 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.4)]">Digital Electronics</span>
                     </div>
                 </div>
 
@@ -414,20 +419,20 @@
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="py-24 md:py-32 relative">
-            <div class="absolute right-0 top-1/2 w-96 h-96 bg-brand-400/10 rounded-full mix-blend-screen filter blur-[120px] -z-10"></div>
+        <section id="projects" class="py-16 md:py-28 relative">
+            <div class="absolute right-0 top-1/2 w-64 h-64 md:w-96 md:h-96 bg-brand-400/10 rounded-full mix-blend-screen filter blur-[100px] md:blur-[120px] -z-10 pointer-events-none"></div>
             
-            <div class="flex items-center mb-12" data-aos="fade-right">
-                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Projects</h2>
-                <div class="h-px bg-gradient-to-r from-brand-purple/50 to-transparent w-full ml-6"></div>
+            <div class="flex items-center mb-8 md:mb-12" data-aos="fade-right">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Projects</h2>
+                <div class="h-px bg-gradient-to-r from-brand-purple/50 to-transparent w-full ml-4 sm:ml-6"></div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 
                 <!-- Project 1 -->
-                <div class="dark-card hover-glow-cyan rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="100">
-                    <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                        <a href="https://github.com/rishishankar-03/Potato_Disease_Classiffication_using_CNN_and_Tensorflow.git" target="_blank" class="text-brand-400 hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                <div class="dark-card hover-glow-cyan rounded-2xl overflow-hidden flex flex-col group p-5 sm:p-6 relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 right-0 p-5 sm:p-6 opacity-100 translate-x-0 md:opacity-0 md:translate-x-4 md:group-hover:opacity-100 md:group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/Potato_Disease_Classiffication_using_CNN_and_Tensorflow.git" target="_blank" class="text-brand-400 hover:text-white p-2 -m-2 inline-block" aria-label="View Potato Disease Classification on GitHub"><i class="fas fa-external-link-alt text-lg sm:text-xl"></i></a>
                     </div>
                     <div class="w-14 h-14 bg-brand-400/10 border border-brand-400/20 rounded-xl flex items-center justify-center text-brand-400 text-2xl mb-6">
                         <i class="fas fa-leaf"></i>
@@ -440,9 +445,9 @@
                 </div>
 
                 <!-- Project 2 -->
-                <div class="dark-card hover-glow-purple rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="200">
-                    <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                        <a href="https://github.com/rishishankar-03/AI_Resume_Analyzer.git" target="_blank" class="text-brand-purple hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                <div class="dark-card hover-glow-purple rounded-2xl overflow-hidden flex flex-col group p-5 sm:p-6 relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 p-5 sm:p-6 opacity-100 translate-x-0 md:opacity-0 md:translate-x-4 md:group-hover:opacity-100 md:group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/AI_Resume_Analyzer.git" target="_blank" class="text-brand-purple hover:text-white p-2 -m-2 inline-block" aria-label="View AI Resume Analyzer on GitHub"><i class="fas fa-external-link-alt text-lg sm:text-xl"></i></a>
                     </div>
                     <div class="w-14 h-14 bg-brand-purple/10 border border-brand-purple/20 rounded-xl flex items-center justify-center text-brand-purple text-2xl mb-6">
                         <i class="fas fa-file-alt"></i>
@@ -455,9 +460,9 @@
                 </div>
 
                 <!-- Project 3 -->
-                <div class="dark-card hover-glow-pink rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="300">
-                    <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                        <a href="https://github.com/rishishankar-03/JARVIS_Virtual_AI_Desktop_Assisstant.git" target="_blank" class="text-brand-pink hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                <div class="dark-card hover-glow-pink rounded-2xl overflow-hidden flex flex-col group p-5 sm:p-6 relative" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 p-5 sm:p-6 opacity-100 translate-x-0 md:opacity-0 md:translate-x-4 md:group-hover:opacity-100 md:group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/JARVIS_Virtual_AI_Desktop_Assisstant.git" target="_blank" class="text-brand-pink hover:text-white p-2 -m-2 inline-block" aria-label="View JARVIS Assistant on GitHub"><i class="fas fa-external-link-alt text-lg sm:text-xl"></i></a>
                     </div>
                     <div class="w-14 h-14 bg-brand-pink/10 border border-brand-pink/20 rounded-xl flex items-center justify-center text-brand-pink text-2xl mb-6">
                         <i class="fas fa-robot"></i>
@@ -470,9 +475,9 @@
                 </div>
 
                 <!-- Project 4 -->
-                <div class="dark-card hover-glow-cyan rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="100">
-                     <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                        <a href="https://github.com/rishishankar-03/Breast_Cancer_Detection.git" target="_blank" class="text-brand-400 hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                <div class="dark-card hover-glow-cyan rounded-2xl overflow-hidden flex flex-col group p-5 sm:p-6 relative" data-aos="fade-up" data-aos-delay="100">
+                     <div class="absolute top-0 right-0 p-5 sm:p-6 opacity-100 translate-x-0 md:opacity-0 md:translate-x-4 md:group-hover:opacity-100 md:group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/Breast_Cancer_Detection.git" target="_blank" class="text-brand-400 hover:text-white p-2 -m-2 inline-block" aria-label="View Breast Cancer Detection on GitHub"><i class="fas fa-external-link-alt text-lg sm:text-xl"></i></a>
                     </div>
                     <div class="w-14 h-14 bg-brand-400/10 border border-brand-400/20 rounded-xl flex items-center justify-center text-brand-400 text-2xl mb-6">
                         <i class="fas fa-notes-medical"></i>
@@ -485,9 +490,9 @@
                 </div>
 
                 <!-- Project 5 -->
-                <div class="dark-card hover-glow-purple rounded-2xl overflow-hidden flex flex-col group p-6 relative" data-aos="fade-up" data-aos-delay="200">
-                    <div class="absolute top-0 right-0 p-6 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                        <a href="https://github.com/rishishankar-03/Movie_Reccommendation_System.git" target="_blank" class="text-brand-purple hover:text-white"><i class="fas fa-external-link-alt text-xl"></i></a>
+                <div class="dark-card hover-glow-purple rounded-2xl overflow-hidden flex flex-col group p-5 sm:p-6 relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 p-5 sm:p-6 opacity-100 translate-x-0 md:opacity-0 md:translate-x-4 md:group-hover:opacity-100 md:group-hover:translate-x-0 transition-all duration-300">
+                        <a href="https://github.com/rishishankar-03/Movie_Reccommendation_System.git" target="_blank" class="text-brand-purple hover:text-white p-2 -m-2 inline-block" aria-label="View Movie Recommendation on GitHub"><i class="fas fa-external-link-alt text-lg sm:text-xl"></i></a>
                     </div>
                     <div class="w-14 h-14 bg-brand-purple/10 border border-brand-purple/20 rounded-xl flex items-center justify-center text-brand-purple text-2xl mb-6">
                         <i class="fas fa-film"></i>
@@ -502,8 +507,8 @@
             </div>
 
             <!-- View More Projects Button -->
-            <div class="mt-16 flex justify-center" data-aos="fade-up">
-                <a href="https://github.com/rishishankar-03" target="_blank" class="px-8 py-4 bg-dark-800 border border-white/10 text-white font-medium rounded-full hover:border-white/50 hover:bg-dark-700 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group">
+            <div class="mt-12 sm:mt-16 flex justify-center" data-aos="fade-up">
+                <a href="https://github.com/rishishankar-03" target="_blank" class="px-7 py-3.5 sm:px-8 sm:py-4 bg-dark-800 border border-white/10 text-white font-medium rounded-full hover:border-white/50 hover:bg-dark-700 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-300 flex items-center gap-3 group text-sm sm:text-base">
                     <span>View More Projects</span>
                     <i class="fab fa-github text-xl group-hover:scale-110 transition-transform"></i>
                 </a>
@@ -511,13 +516,13 @@
         </section>
 
         <!-- Certificates Section -->
-        <section id="certificates" class="py-24 md:py-32">
-            <div class="flex items-center mb-12" data-aos="fade-right">
-                <h2 class="text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Certifications</h2>
-                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-6"></div>
+        <section id="certificates" class="py-16 md:py-28">
+            <div class="flex items-center mb-8 md:mb-12" data-aos="fade-right">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white whitespace-nowrap">Certifications</h2>
+                <div class="h-px bg-gradient-to-r from-brand-400/50 to-transparent w-full ml-4 sm:ml-6"></div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 <!-- Certs -->
                 <a href="images/6.png" target="_blank" class="dark-card hover-glow-cyan p-5 rounded-xl flex items-center gap-4 group cursor-pointer" data-aos="fade-up">
                     <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-400 group-hover:text-brand-400 transition-colors bg-dark-900">
@@ -582,26 +587,26 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="py-24 md:py-32 relative">
-            <div class="absolute left-0 bottom-0 w-[500px] h-[500px] bg-brand-purple/10 rounded-full mix-blend-screen filter blur-[150px] -z-10"></div>
+        <section id="contact" class="py-16 md:py-28 relative">
+            <div class="absolute left-0 bottom-0 w-72 h-72 md:w-[500px] md:h-[500px] bg-brand-purple/10 rounded-full mix-blend-screen filter blur-[100px] md:blur-[150px] -z-10 pointer-events-none"></div>
             
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <h2 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6" data-aos="fade-up">Let's Connect</h2>
-                <p class="text-lg text-zinc-400 mb-8 font-light" data-aos="fade-up" data-aos-delay="100">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white mb-4 sm:mb-6" data-aos="fade-up">Let's Connect</h2>
+                <p class="text-base sm:text-lg text-zinc-400 mb-6 sm:mb-8 font-light" data-aos="fade-up" data-aos-delay="100">
                     Have an idea for a project or looking for a tech enthusiast? My inbox is always open.
                 </p>
-                <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-sm font-medium" data-aos="fade-up" data-aos-delay="200">
-                    <a href="mailto:rishishankar03@gmail.com" class="text-zinc-300 hover:text-white transition flex items-center bg-dark-800 px-6 py-3 rounded-full border border-white/5 hover:border-brand-400">
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-3.5 sm:gap-6 text-sm font-medium" data-aos="fade-up" data-aos-delay="200">
+                    <a href="mailto:rishishankar03@gmail.com" class="w-full sm:w-auto justify-center text-zinc-300 hover:text-white transition flex items-center bg-dark-800 px-6 py-3 rounded-full border border-white/5 hover:border-brand-400">
                         <i class="fas fa-envelope mr-3 text-brand-400"></i>rishishankar03@gmail.com
                     </a>
-                    <a href="tel:+917992435670" class="text-zinc-300 hover:text-white transition flex items-center bg-dark-800 px-6 py-3 rounded-full border border-white/5 hover:border-brand-purple">
+                    <a href="tel:+917992435670" class="w-full sm:w-auto justify-center text-zinc-300 hover:text-white transition flex items-center bg-dark-800 px-6 py-3 rounded-full border border-white/5 hover:border-brand-purple">
                         <i class="fas fa-phone mr-3 text-brand-purple"></i>+91 7992435670
                     </a>
                 </div>
             </div>
 
             <!-- Formspree Integration -->
-            <div class="max-w-xl mx-auto dark-card hover-glow-cyan p-8 rounded-2xl border-t border-t-white/10" data-aos="fade-up" data-aos-delay="300">
+            <div class="max-w-xl mx-auto dark-card hover-glow-cyan p-5 sm:p-8 rounded-2xl border-t border-t-white/10" data-aos="fade-up" data-aos-delay="300">
                 <form id="contactForm" action="https://formspree.io/f/mblonbvv" method="POST" class="space-y-5">
                     <div>
                         <label for="name" class="block text-sm font-medium text-zinc-400 mb-2">Name</label>
@@ -639,7 +644,7 @@
     </footer>
 
     <!-- Scroll to Top Button -->
-    <button id="scrollToTopBtn" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-dark-900 border border-white/20 text-zinc-400 flex items-center justify-center z-50 opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:border-brand-400 hover:text-brand-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] shadow-xl" aria-label="Scroll to top">
+    <button id="scrollToTopBtn" class="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-dark-900 border border-white/20 text-zinc-400 flex items-center justify-center z-50 opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:border-brand-400 hover:text-brand-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] shadow-xl" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </button>
 
